@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Order - Add Customer</title>
+    <link rel="stylesheet" th:href="@{/css/customerOrderFlat.css}">
+</head>
+<body>
+<h1>Customer Order - Add New Customer</h1>
+
+<form th:action="@{/customerOrderFlat/addCustomer}" method="post">
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" required />
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" required />
+
+    <label for="phone">Phone:</label>
+    <input type="text" id="phone" name="phone" />
+
+    <button type="submit">Save Customer</button>
+</form>
+
+<a th:href="@{/customerOrderFlat/list}"
+   style="margin-top: 15px; display: inline-block;">
+    Back to List
+</a>
+</body>
+</html>

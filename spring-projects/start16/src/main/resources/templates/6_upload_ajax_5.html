@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Ajax File Upload - Download</title>
+
+<style>
+.fileDrop {
+	width: 100%;
+	height: 200px;
+	border: 3px solid red;
+}
+
+small {
+	margin-left: 3px;
+	font-weight: bold;
+	color: gray;
+	cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+	<h3>Ajax File Upload - Download</h3>
+	<div class='fileDrop'></div>
+
+	<div class='uploadedList'></div>
+
+	<script>
+		// Drag & Drop 이벤트 막기
+		const fileDrop = document.querySelector(".fileDrop");
+
+		fileDrop.addEventListener("dragenter", function(event) {
+			event.preventDefault();
+		});
+
+		fileDrop.addEventListener("dragover", function(event) {
+			event.preventDefault();
+		});
+
+		// 파일 드롭 시 처리
+		fileDrop.addEventListener("drop", function(event){
+			event.preventDefault();
+
+			const files = event.dataTransfer.files;
+			const formData = new FormData();
+
+			// 여러 파일을 formData에 추가
+			for(let i=0; i<files.length; i++){
+				formData.append("files", files[i]);
+			}
+
+			fetch('/upload/ajax/drag-drop-multiple', {
+				method: 'POST',
+				body: formData
+			})
+			.then(response => response.json()) // JSON 응답 기대
+			.then(dataList => {
+				// dataList는 저장된 파일명들의 배열
+				dataList.forEach(data => {
+					let str = "";
+					// 다운로드 링크로 변경 (/downloadFile?fileName=...)
+					if(checkImageType(data)){
+						str = "<div><a href='/downloadFile?fileName=" + getImageLink(data) + "'>"
+							  + "<img src='/displayFile?fileName=" + data + "'/>"
+							  + "</a><small data-src='" + data + "'>X</small></div>";
+					} else {
+						str = "<div><a href='/downloadFile?fileName=" + data + "'>"
+							  + getOriginalName(data) + "</a>"
+							  + "<small data-src='" + data + "'>X</small></div>";
+					}
+
+					const div = document.createElement("div");
+					div.innerHTML = str;
+					document.querySelector(".uploadedList").appendChild(div.firstChild);
+				});
+			})
+			.catch(error => {
+				console.error('Error:', error);
+				alert("업로드 실패");
+			});
+		});
+
+		// 삭제 버튼(X) 클릭 이벤트 위임
+		document.querySelector(".uploadedList").addEventListener("click", function(event){
+			if(event.target.tagName === 'SMALL'){
+				const that = event.target;
+				const fileName = that.getAttribute("data-src");
+
+				const formData = new FormData();
+				formData.append("fileName", fileName);
+
+				fetch("/deleteFile", {
+					method: 'POST',
+					body: formData
+				})
+				.then(response => response.text())
+				.then(result => {
+					if(result == 'deleted'){
+						that.parentNode.remove();
+					}
+				});
+			}
+		});
+
+		function getOriginalName(fileName){
+			if(checkImageType(fileName)){
+				return;
+			}
+			const idx = fileName.indexOf("_") + 1;
+			return fileName.substr(idx);
+		}
+
+		function getImageLink(fileName){
+			if(!checkImageType(fileName)){
+				return;
+			}
+			return fileName.replace("s_","");
+		}
+
+		function checkImageType(fileName){
+			const pattern = /jpg|gif|png|jpeg/i;
+			return fileName.match(pattern);
+		}
+	</script>
+
+</body>
+</html>

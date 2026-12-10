@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('고객 등록·수정')}"></head><body>
+<nav th:replace="~{fragments :: nav}"></nav><main><div th:replace="~{fragments :: alerts}"></div>
+<h1 th:text="${id == null ? '고객 등록' : '고객 수정'}"></h1><p class="hint">* 필수 입력</p>
+
+    <form method="post" th:object="${form}" th:action="${id == null} ? @{/customers} : @{/customers/{id}(id=${id})}">
+    <p class="error" th:each="e : ${#fields.globalErrors()}" th:text="${e}"></p><label for="name">고객명 *</label><input id="name" th:field="*{name}" type="text" maxlength="100" required><p class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p><label for="email">이메일 *</label><input id="email" th:field="*{email}" type="email" maxlength="255" required><p class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p><label for="phone">연락처</label><input id="phone" th:field="*{phone}" type="text" maxlength="30"><p class="error" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></p>
+    <div class="actions"><button type="submit">저장</button><a class="button secondary" th:href="@{/customers}">취소</a></div></form>
+</main><footer th:replace="~{fragments :: footer}"></footer></body></html>

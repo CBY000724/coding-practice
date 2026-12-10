@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>고객 및 주문 등록/수정</title>
+    <link rel="stylesheet" th:href="@{/css/customerJoin.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1 th:if="${customer.customerId == null}">고객 등록</h1>
+    <h1 th:if="${customer.customerId != null}">고객 및 주문 수정</h1>
+
+    <form th:action="${customer.customerId == null}
+            ? @{/customerJoin/add}
+            : @{/customerJoin/edit}"
+          th:object="${customer}"
+          method="post">
+
+        <input type="hidden" th:field="*{customerId}">
+
+        <div class="form-group">
+            <label for="name">이름</label>
+            <input type="text" id="name"
+                   th:field="*{name}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">이메일</label>
+            <input type="email" id="email"
+                   th:field="*{email}">
+        </div>
+
+        <div class="form-group">
+            <label for="phone">전화번호</label>
+            <input type="tel" id="phone"
+                   th:field="*{phone}">
+        </div>
+
+        <div class="form-group">
+            <label for="createdAt">가입 일시</label>
+            <input type="datetime-local"
+                   id="createdAt"
+                   name="createdAt"
+                   step="1"
+                   th:value="${customer.createdAt != null
+                       ? #temporals.format(customer.createdAt, 'yyyy-MM-dd''T''HH:mm:ss')
+                       : ''}">
+        </div>
+
+        <h2>주문 목록</h2>
+
+        <div id="orders-container">
+
+            <div th:each="order, iterStat : *{orders}"
+                 class="order-item">
+
+                <input type="hidden"
+                       th:field="*{orders[__${iterStat.index}__].orderId}">
+
+                <div class="form-group">
+                    <label>주문번호</label>
+                    <input type="number"
+                           th:field="*{orders[__${iterStat.index}__].orderNumber}"
+                           placeholder="주문번호">
+                </div>
+
+                <div class="form-group">
+                    <label>주문금액</label>
+                    <input type="number"
+                           th:field="*{orders[__${iterStat.index}__].totalPrice}"
+                           placeholder="주문금액">
+                </div>
+
+                <div class="form-group">
+                    <label>주문상태</label>
+                    <input type="text"
+                           th:field="*{orders[__${iterStat.index}__].status}"
+                           placeholder="예: 결제완료">
+                </div>
+
+                <div class="form-group">
+                    <label>주문일시</label>
+                    <input type="datetime-local"
+                           step="1"
+                           th:name="|orders[${iterStat.index}].orderedAt|"
+                           th:value="${order.orderedAt != null
+                               ? #temporals.format(order.orderedAt, 'yyyy-MM-dd''T''HH:mm:ss')
+                               : ''}">
+                </div>
+
+                <button type="button"
+                        class="button delete-button"
+                        onclick="removeOrder(this)">
+                    주문 제거
+                </button>
+
+            </div>
+
+        </div>
+
+        <button type="button"
+                class="button"
+                onclick="addOrder()">
+            주문 추가
+        </button>
+
+        <hr>
+
+        <button type="submit" class="button">저장</button>
+
+        <a th:href="@{/customerJoin/list}" class="button">
+            목록으로
+        </a>
+
+    </form>
+
+</div>
+
+<script>
+    function removeOrder(button) {
+        button.closest('.order-item').remove();
+        reindexOrders();
+    }
+
+    function reindexOrders() {
+        const container = document.getElementById('orders-container');
+        const items = container.querySelectorAll('.order-item');
+
+        items.forEach((item, index) => {
+            item.querySelectorAll('input[name]').forEach(input => {
+                input.name = input.name.replace(
+                    /orders\[\d+\]/,
+                    `orders[${index}]`
+                );
+            });
+        });
+    }
+
+    function addOrder() {
+        const container = document.getElementById('orders-container');
+        const index = container.querySelectorAll('.order-item').length;
+
+        const newOrder = document.createElement('div');
+        newOrder.className = 'order-item';
+
+        newOrder.innerHTML = `
+            <div class="form-group">
+                <label>주문번호</label>
+                <input type="number"
+                       name="orders[${index}].orderNumber"
+                       placeholder="주문번호">
+            </div>
+
+            <div class="form-group">
+                <label>주문금액</label>
+                <input type="number"
+                       name="orders[${index}].totalPrice"
+                       placeholder="주문금액">
+            </div>
+
+            <div class="form-group">
+                <label>주문상태</label>
+                <input type="text"
+                       name="orders[${index}].status"
+                       placeholder="예: 결제완료">
+            </div>
+
+            <div class="form-group">
+                <label>주문일시</label>
+                <input type="datetime-local"
+                       name="orders[${index}].orderedAt"
+                       step="1">
+            </div>
+
+            <button type="button"
+                    class="button delete-button"
+                    onclick="removeOrder(this)">
+                주문 제거
+            </button>
+        `;
+
+        container.appendChild(newOrder);
+    }
+</script>
+
+</body>
+</html>

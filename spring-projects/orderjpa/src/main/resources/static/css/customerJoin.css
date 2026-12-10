@@ -1,0 +1,277 @@
+
+/* =========================
+   전체 화면
+========================= */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+    margin: 0;
+}
+
+/* =========================
+   메인 컨테이너
+========================= */
+
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    overflow-x: auto;
+}
+
+/* =========================
+   제목
+========================= */
+
+h1 {
+    color: #0056b3;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+h2 {
+    color: #0056b3;
+    margin-top: 25px;
+}
+
+/* =========================
+   고객 및 주문 목록 테이블
+========================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: center;
+    vertical-align: middle;
+}
+
+thead {
+    background-color: #0056b3;
+    color: white;
+}
+
+th {
+    white-space: nowrap;
+}
+
+tbody tr:nth-child(odd) {
+    background-color: #f2f2f2;
+}
+
+tbody tr:hover {
+    background-color: #e9ecef;
+}
+
+/* =========================
+   버튼
+========================= */
+
+.button {
+    display: inline-block;
+    padding: 8px 15px;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    color: #fff;
+    background-color: #007bff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin: 5px 2px;
+}
+
+.button:hover {
+    background-color: #0056b3;
+}
+
+/* 삭제 버튼 */
+
+.delete-button {
+    background-color: #dc3545;
+}
+
+.delete-button:hover {
+    background-color: #c82333;
+}
+
+/* =========================
+   고객 및 주문 등록/수정 폼
+========================= */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* 이름, 이메일, 전화번호,
+   주문상태, 주문번호, 주문금액,
+   가입일시, 주문일시 */
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group input[type="number"],
+.form-group input[type="datetime-local"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 4px rgba(0, 123, 255, 0.2);
+}
+
+/* =========================
+   주문 항목
+   기존 hobby-item 대체
+========================= */
+
+.order-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 12px;
+    background-color: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.order-item input {
+    flex: 1;
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* =========================
+   고객 및 주문 상세 정보
+========================= */
+
+.detail-box {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 6px;
+    border: 1px solid #e3e3e3;
+    margin-top: 20px;
+}
+
+.detail-box div {
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.detail-box strong {
+    color: #0056b3;
+    margin-right: 10px;
+}
+
+/* =========================
+   주문 목록
+========================= */
+
+ul {
+    list-style-type: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+li {
+    background: #e9ecef;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* 주문 목록 안의 삭제 버튼 */
+
+li .delete-button {
+    font-size: 12px;
+    padding: 5px 10px;
+    white-space: nowrap;
+}
+
+/* =========================
+   링크
+========================= */
+
+td a:not(.button) {
+    color: #0056b3;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+td a:not(.button):hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   반응형 화면
+========================= */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 15px;
+        margin: 10px auto;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    table {
+        min-width: 850px;
+    }
+
+    .order-item {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .button {
+        font-size: 12px;
+        padding: 6px 10px;
+    }
+}

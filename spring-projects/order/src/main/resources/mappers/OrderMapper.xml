@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.order.dao.OrderDao">
+
+    <insert id="orderInsert"
+            parameterType="com.example.order.dto.OrderDto">
+
+        INSERT INTO orders
+        (customer_id, order_number, total_price, status)
+        VALUES
+        (#{customerId}, #{orderNumber}, #{totalPrice}, #{status})
+
+    </insert>
+
+    <select id="orderSelectAll"
+            resultType="com.example.order.dto.OrderDto">
+
+        SELECT *
+        FROM orders
+
+    </select>
+
+    <select id="orderSelectId"
+            resultType="com.example.order.dto.OrderDto">
+
+        SELECT *
+        FROM orders
+        WHERE id = #{id}
+
+    </select>
+
+    <update id="orderUpdate"
+            parameterType="com.example.order.dto.OrderDto">
+
+        UPDATE orders
+        SET customer_id = #{customerId},
+        order_number = #{orderNumber},
+        total_price = #{totalPrice},
+        status = #{status}
+        WHERE id = #{id}
+
+    </update>
+    
+    <delete id="orderDelete">
+
+        DELETE FROM orders
+        WHERE id = #{id}
+
+    </delete>
+
+</mapper>

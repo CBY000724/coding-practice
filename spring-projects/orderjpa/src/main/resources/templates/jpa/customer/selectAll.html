@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>고객 목록</title>
+    <style>
+        #customers {
+            font-family: Arial, Helvetica, sans-serif;
+            border-collapse: collapse;
+            width: 100%;
+        }
+        #customers td, #customers th {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+        #customers tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        #customers tr:hover {
+            background-color: #ddd;
+        }
+        #customers th {
+            padding-top: 12px;
+            padding-bottom: 12px;
+            text-align: left;
+            background-color: #04AA6D;
+            color: white;
+        }
+        .btn {
+            text-decoration: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            color: white;
+        }
+        .btn-delete {
+            background-color: #ff4d4d;
+        }
+        .btn-insert {
+            background-color: #008CBA;
+            padding: 10px 20px;
+            display: inline-block;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>고객 정보 목록</h2>
+
+<table id="customers">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>이름</th>
+        <th>이메일</th>
+        <th>전화번호</th>
+        <th>등록 일시</th>
+        <th>관리</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="dto : ${list}">
+        <td>
+            <a th:href="@{/jpa/customer/selectId(Id=${dto.id})}"
+               th:text="${dto.id}"></a>
+        </td>
+
+        <td th:text="${dto.name}"></td>
+        <td th:text="${dto.email}"></td>
+        <td th:text="${dto.phone}"></td>
+        <td th:text="${dto.createdAt != null
+            ? #temporals.format(dto.createdAt, 'yyyy-MM-dd HH:mm:ss')
+            : ''}"></td>
+
+        <td>
+            <a th:href="@{/jpa/customer/delete(Id=${dto.id})}"
+               class="btn btn-delete"
+               onclick="return confirm('정말 삭제하시겠습니까?')">
+                삭제
+            </a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<a th:href="@{/jpa/customer/insert}" class="btn btn-insert">
+    신규 고객 등록
+</a>
+
+</body>
+</html>

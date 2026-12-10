@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>고객 및 주문 목록</title>
+    <link rel="stylesheet" th:href="@{/css/customerJoin.css}">
+</head>
+<body>
+<div class="container">
+
+    <h1>고객 및 주문 목록 (JOIN)</h1>
+
+    <a th:href="@{/customerJoin/add}" class="button">
+        고객 등록
+    </a>
+
+    <table>
+        <thead>
+        <tr>
+            <th>고객 ID</th>
+            <th>이름</th>
+            <th>이메일</th>
+            <th>전화번호</th>
+            <th>가입 일시</th>
+            <th>고객 관리</th>
+            <th>주문 내역</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="customer : ${customers}">
+
+            <td th:text="${customer.customerId}"></td>
+
+            <td>
+                <a th:href="@{/customerJoin/detail/{id}(id=${customer.customerId})}"
+                   th:text="${customer.name}">
+                </a>
+            </td>
+
+            <td th:text="${customer.email}"></td>
+
+            <td th:text="${customer.phone}"></td>
+
+            <td th:text="${customer.createdAt != null
+                ? #temporals.format(customer.createdAt, 'yyyy-MM-dd HH:mm:ss')
+                : ''}">
+            </td>
+
+            <td>
+                <a th:href="@{/customerJoin/edit/{id}(id=${customer.customerId})}"
+                   class="button">
+                    수정
+                </a>
+
+                <a th:href="@{/customerJoin/delete/{id}(id=${customer.customerId})}"
+                   class="button delete-button"
+                   onclick="return confirm('고객과 연결된 모든 주문을 삭제하시겠습니까?')">
+                    고객 삭제
+                </a>
+            </td>
+
+            <td>
+                <ul th:if="${customer.orders != null
+                        and not #lists.isEmpty(customer.orders)}">
+
+                    <li th:each="order : ${customer.orders}">
+
+                        주문번호:
+                        <span th:text="${order.orderNumber}"></span>
+
+                        / 금액:
+                        <span th:text="${order.totalPrice}"></span>
+
+                        / 상태:
+                        <span th:text="${order.status}"></span>
+
+                        <a th:href="@{/customerJoin/deleteOrderFromList/{orderId}(orderId=${order.orderId})}"
+                           class="button delete-button"
+                           onclick="return confirm('해당 주문을 삭제하시겠습니까?')">
+                            주문 삭제
+                        </a>
+
+                    </li>
+                </ul>
+
+                <span th:if="${customer.orders == null
+                        or #lists.isEmpty(customer.orders)}">
+                    주문 내역 없음
+                </span>
+            </td>
+
+        </tr>
+        </tbody>
+    </table>
+
+</div>
+</body>
+</html>

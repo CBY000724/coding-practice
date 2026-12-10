@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>주문 목록</title>
+    <style>
+        #orders {
+            font-family: Arial, Helvetica, sans-serif;
+            border-collapse: collapse;
+            width: 100%;
+        }
+        #orders td, #orders th {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+        #orders tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        #orders tr:hover {
+            background-color: #ddd;
+        }
+        #orders th {
+            padding-top: 12px;
+            padding-bottom: 12px;
+            text-align: left;
+            background-color: #04AA6D;
+            color: white;
+        }
+        .btn {
+            text-decoration: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            color: white;
+        }
+        .btn-delete {
+            background-color: #ff4d4d;
+        }
+        .btn-insert {
+            background-color: #008CBA;
+            padding: 10px 20px;
+            display: inline-block;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>주문 정보 목록</h2>
+
+<table id="orders">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>고객 번호</th>
+        <th>주문 번호</th>
+        <th>총 주문 금액</th>
+        <th>주문 상태</th>
+        <th>주문 일시</th>
+        <th>관리</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="dto : ${list}">
+        <td>
+            <a th:href="@{/jpa/order/selectId(Id=${dto.orderId})}"
+               th:text="${dto.orderId}"></a>
+        </td>
+
+        <td th:text="${dto.customer.customerId}"></td>
+        <td th:text="${dto.orderNumber}"></td>
+        <td th:text="${dto.totalPrice}"></td>
+        <td th:text="${dto.status}"></td>
+        <td th:text="${#temporals.format(dto.orderedAt, 'yyyy-MM-dd HH:mm:ss')}"></td>
+
+        <td>
+            <a th:href="@{/jpa/order/delete(Id=${dto.orderId})}"
+               class="btn btn-delete"
+               onclick="return confirm('정말 삭제하시겠습니까?')">
+                삭제
+            </a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<a th:href="@{/jpa/order/insert}" class="btn btn-insert">
+    신규 주문 등록
+</a>
+
+</body>
+</html>

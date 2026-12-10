@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>주문 상세 조회</title>
+</head>
+<body>
+
+<h2>주문 상세 정보</h2>
+
+<div th:if="${dto != null}">
+    <p>
+        주문 ID:
+        <span th:text="${dto.id}"></span>
+    </p>
+
+    <p>
+        고객 ID:
+        <span th:text="${dto.customerId}"></span>
+    </p>
+
+    <p>
+        주문 번호:
+        <span th:text="${dto.orderNumber}"></span>
+    </p>
+
+    <p>
+        주문 금액:
+        <span th:text="${dto.totalPrice}"></span>
+    </p>
+
+    <p>
+        주문 상태:
+        <span th:text="${dto.status}"></span>
+    </p>
+
+    <p>
+        주문 일시:
+        <span th:text="${dto.orderedAt}"></span>
+    </p>
+
+    <a th:href="@{/order/update(id=${dto.id})}">
+        수정
+    </a>
+</div>
+
+<p th:if="${dto == null}">
+    해당 주문을 찾을 수 없습니다.
+</p>
+
+<br>
+<a th:href="@{/order/selectAll}">전체 주문 목록</a>
+
+</body>
+</html>

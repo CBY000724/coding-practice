@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('주문 상세')}"></head><body>
+<nav th:replace="~{fragments :: nav}"></nav><main><div th:replace="~{fragments :: alerts}"></div>
+<h1>주문 상세</h1><dl><dt>번호</dt><dd th:text="${item.id}"></dd><dt>주문번호</dt><dd th:text="${item.orderNumber}"></dd><dt>고객명</dt><dd th:text="${item.customer.name}"></dd><dt>금액</dt><dd th:text="${#numbers.formatDecimal(item.totalPrice,1,'COMMA',2,'POINT')}"></dd><dt>상태</dt><dd th:text="${item.status}"></dd><dt>주문일</dt><dd th:text="${item.orderedAt == null ? '-' : #temporals.format(item.orderedAt, 'yyyy-MM-dd HH:mm:ss')}"></dd></dl><a class="" th:href="@{/customers/{id}(id=${item.customer.id})}">고객 상세 보기</a><div class="actions"><a class="button secondary" th:href="@{/orders}">목록</a><a class="button" th:href="@{/orders/{id}/edit(id=${item.id})}">수정</a><a class="button danger" th:href="@{/orders/{id}/delete(id=${item.id})}">삭제</a></div>
+</main><footer th:replace="~{fragments :: footer}"></footer></body></html>

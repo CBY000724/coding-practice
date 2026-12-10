@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.order.dao.CustomerOrderFlatDao">
+    <select id="selectAll" resultType="CustomerOrderFlatDto">
+        select
+            c.id AS customer_id,
+            c.name,
+            c.email,
+            c.phone,
+            c.created_at,
+            o.id AS order_id,
+            o.order_number,
+            o.total_price,
+            o.status,
+            o.ordered_at
+        from customer c
+        left join orders o on c.id=o.customer_id
+        order by c.id
+    </select>
+    <insert id="insertCustomer">
+        insert into customer (name, email, phone)
+        values(#{name},#{email},#{phone})
+    </insert>
+    <select id="selectByCustomerId" resultType="CustomerOrderFlatDto">
+        select
+        c.id AS customer_id,
+        c.name,
+        c.email,
+        c.phone,
+        c.created_at,
+        o.id AS order_id,
+        o.order_number,
+        o.total_price,
+        o.status,
+        o.ordered_at
+        from customer c
+        left join orders o on c.id=o.customer_id
+        where c.id = #{customerId}
+        order by c.id
+    </select>
+    <update id="updateCustomer">
+        update customer
+        set name = #{name}, email=#{email}, phone=#{phone}
+        where id = #{customerId}
+    </update>
+    <update id="updateOrder">
+        update orders
+        set order_number=#{orderNumber},total_price=#{totalPrice},status=#{status},ordered_at=#{orderedAt}
+        where id = #{orderId}
+    </update>
+    <delete id="deleteOrder">
+        delete from orders where id=#{orderId}
+    </delete>
+    <insert id="insertOrder">
+        INSERT INTO orders (
+        customer_id,
+        order_number,
+        total_price,
+        status,
+        ordered_at
+        )
+        VALUES (
+        #{customerId},
+        #{orderNumber},
+        #{totalPrice},
+        #{status},
+        #{orderedAt}
+        )
+    </insert>
+    <delete id="deleteCustomer">
+        delete from customer where id = #{customerId}
+    </delete>
+</mapper>

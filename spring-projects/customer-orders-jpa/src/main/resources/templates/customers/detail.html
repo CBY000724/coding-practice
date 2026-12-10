@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('고객 상세')}"></head><body>
+<nav th:replace="~{fragments :: nav}"></nav><main><div th:replace="~{fragments :: alerts}"></div>
+<h1>고객 상세</h1><dl><dt>번호</dt><dd th:text="${item.id}"></dd><dt>고객명</dt><dd th:text="${item.name}"></dd><dt>이메일</dt><dd th:text="${item.email}"></dd><dt>연락처</dt><dd th:text="${item.phone}"></dd><dt>등록일</dt><dd th:text="${item.createdAt == null ? '-' : #temporals.format(item.createdAt, 'yyyy-MM-dd HH:mm:ss')}"></dd></dl><h2>고객 주문</h2><p th:if="${#lists.isEmpty(customerOrders)}">주문 내역이 없습니다.</p><ul><li th:each="o : ${customerOrders}"><a th:href="@{/orders/{id}(id=${o.id})}" th:text="${o.orderNumber}"></a></li></ul><div class="actions"><a class="button secondary" th:href="@{/customers}">목록</a><a class="button" th:href="@{/customers/{id}/edit(id=${item.id})}">수정</a><a class="button danger" th:href="@{/customers/{id}/delete(id=${item.id})}">삭제</a></div>
+</main><footer th:replace="~{fragments :: footer}"></footer></body></html>

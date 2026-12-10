@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>상세보기</title>
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+<div class="wrap">
+    <th:block th:insert="~{fragments::header('첫번째 해더')}"></th:block>
+    <th:block th:insert="~{fragments::header('두번째 해더')}"></th:block>
+    <div class="content">
+        <h2 class="form-header">상세 보기</h2>
+    </div>
+    <th:block th:insert="~{fragments::footer}"></th:block>
+</div>
+</body>
+</script>
+</html>

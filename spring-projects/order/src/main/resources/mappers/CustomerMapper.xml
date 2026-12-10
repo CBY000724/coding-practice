@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace = "com.example.order.dao.CustomerDao">
+    <insert id = "customerInsert" parameterType="customerDto">
+        insert into customer (name,email,phone,created_at)
+        values(#{name},#{email},#{phone},#{created_at})
+    </insert>
+    <select id="customerSelectAll" resultType="customerDto">
+        select * from customer
+    </select>
+    <select id="customerSelectName" resultType="customerDto">
+        select * from customer where name=#{name} order by id limit 1
+    </select>
+    <select id="customerSelectId"
+            resultType="com.example.order.dto.CustomerDto">
+        SELECT *
+        FROM customer
+        WHERE id = #{id}
+    </select>
+    <update id="customerUpdate">
+        update customer set name=#{name},email=#{email},phone=#{phone},created_at=#{created_at}
+        where id=#{id}
+    </update>
+    <delete id="customerDelete" parameterType="int">
+        delete from customer where id=#{id}
+    </delete>
+</mapper>

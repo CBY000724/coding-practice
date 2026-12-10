@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>전체 주문 조회</title>
+</head>
+<body>
+
+<h2>전체 주문 목록</h2>
+
+<p th:if="${msg != null}" th:text="${msg}"></p>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>주문 ID</th>
+        <th>고객 ID</th>
+        <th>주문 번호</th>
+        <th>주문 금액</th>
+        <th>주문 상태</th>
+        <th>주문 일시</th>
+        <th>상세</th>
+        <th>수정</th>
+        <th>삭제</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="dto : ${dtos}">
+        <td th:text="${dto.id}"></td>
+        <td th:text="${dto.customerId}"></td>
+        <td th:text="${dto.orderNumber}"></td>
+        <td th:text="${dto.totalPrice}"></td>
+        <td th:text="${dto.status}"></td>
+        <td th:text="${dto.orderedAt}"></td>
+
+        <td>
+            <a th:href="@{/order/selectId(id=${dto.id})}">
+                상세
+            </a>
+        </td>
+
+        <td>
+            <a th:href="@{/order/update(id=${dto.id})}">
+                수정
+            </a>
+        </td>
+
+        <td>
+            <a th:href="@{/order/delete(id=${dto.id})}"
+               onclick="return confirm('정말 삭제하시겠습니까?');">
+                삭제
+            </a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<p th:if="${#lists.isEmpty(dtos)}">
+    등록된 주문이 없습니다.
+</p>
+
+<br>
+<a th:href="@{/order/insert}">주문 등록</a>
+
+</body>
+</html>

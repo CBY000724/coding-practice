@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>파일 및 이미지 연동 테스트</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; }
+        .box { margin-bottom: 25px; padding: 15px; border: 1px solid #ccc; border-radius: 5px; }
+        img { border: 1px solid #ddd; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<h1>파일 다운로드 및 이미지 출력 테스트</h1>
+
+<!-- 1. a 태그를 이용한 파일 다운로드 테스트 -->
+<div class="box">
+    <h3>1. &lt;a&gt; 태그를 이용한 파일 다운로드 (/jpa/rest/file/download)</h3>
+    <p>링크를 클릭하면 서버에 있는 <code>a.jpg</code> 파일이 다운로드됩니다.</p>
+    <a href="/jpa/rest/file/download">a.jpg 파일 다운로드하기</a>
+</div>
+
+<!-- 2. img 태그의 src를 이용한 이미지 직접 출력 테스트 -->
+<div class="box">
+    <h3>2. &lt;img&gt; 태그의 src를 이용한 이미지 출력 (/jpa/rest/file/image)</h3>
+    <p>서버가 바이너리 데이터로 전송하는 이미지를 브라우저 화면에 직접 렌더링합니다.</p>
+    <img src="/jpa/rest/file/image" alt="서버에서 불러온 a.jpg" width="300">
+</div>
+
+</body>
+</html>

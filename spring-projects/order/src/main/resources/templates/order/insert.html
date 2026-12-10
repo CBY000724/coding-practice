@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>주문 등록</title>
+</head>
+<body>
+
+<h2>주문 등록</h2>
+
+<form th:action="@{/order/insert}" method="post">
+
+    <label>고객 번호:
+        <input type="number" name="customerId" required>
+    </label>
+    <br>
+
+    <label>주문 번호:
+        <input type="text" name="orderNumber" required>
+    </label>
+    <br>
+
+    <label>주문 금액:
+        <input type="number" name="totalPrice"
+               step="0.01" min="0" required>
+    </label>
+    <br>
+
+    <label>주문 상태:
+        <select name="status">
+            <option value="PENDING">주문 대기</option>
+            <option value="PAID">결제 완료</option>
+            <option value="SHIPPED">배송 중</option>
+            <option value="COMPLETED">완료</option>
+            <option value="CANCELLED">취소</option>
+        </select>
+    </label>
+    <br>
+
+    <input type="submit" value="주문 등록">
+
+</form>
+
+<p>
+    <a th:href="@{/order/selectAll}">전체 주문 목록</a>
+</p>
+
+</body>
+</html>

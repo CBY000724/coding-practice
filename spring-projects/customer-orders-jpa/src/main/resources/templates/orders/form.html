@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('주문 등록·수정')}"></head><body>
+<nav th:replace="~{fragments :: nav}"></nav><main><div th:replace="~{fragments :: alerts}"></div>
+<h1 th:text="${id == null ? '주문 등록' : '주문 수정'}"></h1><p class="hint">* 필수 입력</p>
+    <p th:if="${#lists.isEmpty(customers)}" class="error">고객을 먼저 등록해 주세요. <a th:href="@{/customers/new}">고객 등록</a></p>
+    <form method="post" th:object="${form}" th:action="${id == null} ? @{/orders} : @{/orders/{id}(id=${id})}">
+    <p class="error" th:each="e : ${#fields.globalErrors()}" th:text="${e}"></p><label for="customerId">고객 *</label><select id="customerId" th:field="*{customerId}"><option value="">고객 선택</option><option th:each="c : ${customers}" th:value="${c.id}" th:text="${c.name + ' (' + c.email + ')'}"></option></select><p class="error" th:if="${#fields.hasErrors('customerId')}" th:errors="*{customerId}"></p><label for="orderNumber">주문번호 *</label><input id="orderNumber" th:field="*{orderNumber}" type="text" maxlength="50" required><p class="error" th:if="${#fields.hasErrors('orderNumber')}" th:errors="*{orderNumber}"></p><label for="totalPrice">주문 금액 *</label><input id="totalPrice" th:field="*{totalPrice}" type="number" min="0" max="9999999999.99" step="0.01" required><p class="error" th:if="${#fields.hasErrors('totalPrice')}" th:errors="*{totalPrice}"></p><label for="status">주문 상태 *</label><select id="status" th:field="*{status}"><option th:each="s : ${statuses}" th:value="${s}" th:text="${s}"></option></select><p class="error" th:if="${#fields.hasErrors('status')}" th:errors="*{status}"></p><label for="orderedAt">주문 일시 *</label><input id="orderedAt" th:field="*{orderedAt}" type="datetime-local" step="1" required><p class="error" th:if="${#fields.hasErrors('orderedAt')}" th:errors="*{orderedAt}"></p>
+    <div class="actions"><button type="submit">저장</button><a class="button secondary" th:href="@{/orders}">취소</a></div></form>
+</main><footer th:replace="~{fragments :: footer}"></footer></body></html>

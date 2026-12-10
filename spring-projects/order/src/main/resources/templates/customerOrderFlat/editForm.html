@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Order - Edit Customer</title>
+    <link rel="stylesheet" th:href="@{/css/customerOrderFlat.css}">
+</head>
+<body>
+
+<h1>Customer Order - Edit Customer</h1>
+
+<!-- 고객 정보 수정 -->
+<form th:action="@{/customerOrderFlat/editCustomer}"
+      th:object="${customer}"
+      method="post">
+
+    <input type="hidden" th:field="*{customerId}" />
+
+    <label for="name">Name:</label>
+    <input type="text" id="name" th:field="*{name}" required />
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" th:field="*{email}" required />
+
+    <label for="phone">Phone:</label>
+    <input type="text" id="phone" th:field="*{phone}" />
+
+    <button type="submit">Update Customer Info</button>
+</form>
+
+<hr>
+
+<h2>Orders</h2>
+
+<table>
+    <thead>
+    <tr>
+        <th>Order ID</th>
+        <th>Order Number</th>
+        <th>Total Price</th>
+        <th>Status</th>
+        <th>Ordered At</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="item : ${customerData}"
+        th:if="${item.orderId != null}">
+
+        <td th:text="${item.orderId}"></td>
+
+        <td>
+            <form th:id="'orderForm-' + ${item.orderId}"
+                  th:action="@{/customerOrderFlat/updateOrder}"
+                  method="post">
+
+                <input type="hidden"
+                       name="orderId"
+                       th:value="${item.orderId}" />
+
+                <input type="hidden"
+                       name="customerId"
+                       th:value="${item.customerId}" />
+            </form>
+
+            <input type="text"
+                   name="orderNumber"
+                   th:value="${item.orderNumber}"
+                   th:attr="form=|orderForm-${item.orderId}|"
+                   required />
+        </td>
+
+        <td>
+            <input type="number"
+                   name="totalPrice"
+                   th:value="${item.totalPrice}"
+                   th:attr="form=|orderForm-${item.orderId}|"
+                   step="0.01"
+                   min="0"
+                   required />
+        </td>
+
+        <td>
+            <input type="text"
+                   name="status"
+                   th:value="${item.status}"
+                   th:attr="form=|orderForm-${item.orderId}|" />
+        </td>
+
+        <td>
+            <input type="datetime-local"
+                   name="orderedAt"
+                   th:value="${item.orderedAt != null ? #temporals.format(item.orderedAt, 'yyyy-MM-dd''T''HH:mm:ss') : ''}"
+                   th:attr="form=|orderForm-${item.orderId}|"
+                   step="1" />
+        </td>
+
+        <td>
+            <button type="submit"
+                    th:attr="form=|orderForm-${item.orderId}|">
+                Update
+            </button>
+
+            <form th:action="@{/customerOrderFlat/delete/{id}(id=${item.orderId})}"
+                  method="post"
+                  class="inline-form"
+                  onsubmit="return confirm('이 주문을 삭제하시겠습니까?');">
+
+                <button type="submit" class="delete-button">
+                    Delete
+                </button>
+            </form>
+        </td>
+    </tr>
+
+    <tr th:if="${#lists.isEmpty(customerData) or (customerData.size() == 1 and customerData[0].orderId == null)}">
+        <td colspan="6">No orders found.</td>
+    </tr>
+    </tbody>
+</table>
+
+<hr>
+
+<!-- 새 주문 추가 -->
+<h3>Add New Order</h3>
+
+<form th:action="@{/customerOrderFlat/addOrder}" method="post">
+
+    <input type="hidden"
+           name="customerId"
+           th:value="${customer.customerId}" />
+
+    <label for="orderNumber">Order Number:</label>
+    <input type="text"
+           id="orderNumber"
+           name="orderNumber"
+           required />
+
+    <label for="totalPrice">Total Price:</label>
+    <input type="number"
+           id="totalPrice"
+           name="totalPrice"
+           step="0.01"
+           min="0"
+           required />
+
+    <label for="status">Status:</label>
+    <input type="text"
+           id="status"
+           name="status" />
+
+    <label for="orderedAt">Ordered At:</label>
+    <input type="datetime-local"
+           id="orderedAt"
+           name="orderedAt"
+           step="1" />
+
+    <button type="submit">Add Order</button>
+</form>
+
+<a th:href="@{/customerOrderFlat/list}"
+   class="button"
+   style="margin-top: 20px;">
+    Back to List
+</a>
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>주문 수정</title>
+</head>
+<body>
+
+<h2>주문 수정</h2>
+
+<form th:action="@{/order/update}"
+      method="post"
+      th:object="${orderDto}">
+
+    <input type="hidden" th:field="*{id}">
+
+    <label>주문 ID:
+        <span th:text="*{id}"></span>
+    </label>
+    <br>
+
+    <label>고객 ID:
+        <input type="number"
+               th:field="*{customerId}" required>
+    </label>
+    <br>
+
+    <label>주문 번호:
+        <input type="text"
+               th:field="*{orderNumber}" required>
+    </label>
+    <br>
+
+    <label>주문 금액:
+        <input type="number"
+               th:field="*{totalPrice}"
+               step="0.01" min="0" required>
+    </label>
+    <br>
+
+    <label>주문 상태:
+        <select th:field="*{status}">
+            <option value="PENDING">주문 대기</option>
+            <option value="PAID">결제 완료</option>
+            <option value="SHIPPED">배송 중</option>
+            <option value="COMPLETED">완료</option>
+            <option value="CANCELLED">취소</option>
+        </select>
+    </label>
+    <br>
+
+    <p>
+        주문 일시:
+        <span th:text="*{orderedAt}"></span>
+    </p>
+
+    <input type="submit" value="수정 완료">
+
+</form>
+
+<br>
+<a th:href="@{/order/selectAll}">전체 주문 목록</a>
+
+</body>
+</html>

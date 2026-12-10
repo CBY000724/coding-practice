@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>게시글 등록 | 댓글 게시판</title><link rel="stylesheet" th:href="@{/style.css}"></head>
+<body><header><a th:href="@{/posts}">COMMUNITY <span>이야기가 이어지는 곳</span></a></header><main>
+<p class="eyebrow">NEW POST</p><h1>게시글 등록</h1><form th:action="@{/posts}" th:object="${form}" method="post">
+<label for="title">제목</label><input id="title" th:field="*{title}" maxlength="200" required><p class="error" th:errors="*{title}"></p>
+<label for="author">작성자</label><input id="author" th:field="*{author}" maxlength="40" required><p class="error" th:errors="*{author}"></p>
+<label for="content">내용</label><textarea id="content" th:field="*{content}" maxlength="10000" rows="10" required></textarea><p class="error" th:errors="*{content}"></p>
+<div class="actions"><button>등록</button><a th:href="@{/posts}">취소</a></div></form>
+</main><footer>Spring Boot · JPA · REST API 댓글 게시판</footer></body></html>

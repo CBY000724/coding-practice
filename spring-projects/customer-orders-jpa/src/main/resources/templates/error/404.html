@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('페이지 없음')}"></head><body>
+<nav th:replace="~{fragments :: nav}"></nav><main><div th:replace="~{fragments :: alerts}"></div>
+<h1>데이터를 찾을 수 없습니다.</h1><p>삭제되었거나 존재하지 않는 주소입니다.</p><a class="button" th:href="@{/customers}">고객 목록</a>
+</main><footer th:replace="~{fragments :: footer}"></footer></body></html>

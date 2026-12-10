@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+        <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+                "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace = "com.example.start04.dao.HumanDao">
+    <insert id="humanInsert" parameterType="HumanDto">
+        insert into Human (name, age, height, birthday)
+        values(#{name},#{age},#{height},#{birthday})
+    </insert>
+    <select id="humanSelectAll" resultType="humanDto">
+        select * from Human
+    </select>
+    <select id="humanSelectName" resultType="humanDto">
+        select * from Human where name=#{name} order by id limit 1
+    </select>
+    <delete id="humanDelete" parameterType="int">
+        delete from Human where id=#{id}
+    </delete>
+    <update id="humanUpdate">
+        update Human set name=#{name},age=#{age},height=#{height},birthday=#{birthday}
+        where id = #{id}
+    </update>
+</mapper>
+        <!-->
+        DAO Data Access Object  DB에서 뭔가 가지고 올때 사용
+        DTO Data Transfer Object    DB에서 가지고 온걸 담을때 사용
+        -->

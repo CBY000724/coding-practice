@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>게시글 상세 | 댓글 게시판</title><link rel="stylesheet" th:href="@{/style.css}"><meta name="csrf-token" th:content="${_csrf.token}"><meta name="csrf-header" th:content="${_csrf.headerName}"></head>
+<body><header><a th:href="@{/posts}">COMMUNITY <span>이야기가 이어지는 곳</span></a></header><main>
+<a class="eyebrow" th:href="@{/posts}">자유 게시판 ›</a>
+<article><h1 th:text="${post.title}"></h1><div class="byline"><span class="avatar">●</span><div><strong th:text="${post.author}"></strong><p class="muted" th:text="${#temporals.format(post.createdAt,'yyyy.MM.dd HH:mm')}"></p></div></div>
+<div class="post-content" th:text="${post.content}"></div><p class="comment-total">말풍선 댓글 <strong id="top-count">0</strong></p></article>
+<section id="comments" th:data-post-id="${post.id}" th:data-api-url="@{/api/posts/{id}/comments(id=${post.id})}">
+<div class="heading"><h2>댓글 <span id="comment-count">0</span></h2><div class="sort"><button type="button" data-sort="oldest" aria-pressed="true">등록순</button><button type="button" data-sort="newest" aria-pressed="false">최신순</button></div></div>
+<p id="feedback" role="status" aria-live="polite"></p><div id="comment-list" aria-busy="true"></div>
+<form id="comment-form" class="composer"><label for="comment-author">작성자</label><input id="comment-author" name="author" maxlength="40" placeholder="닉네임" required autocomplete="nickname">
+<label class="sr-only" for="comment-content">댓글 내용</label><textarea id="comment-content" name="content" maxlength="1000" rows="3" placeholder="댓글을 남겨보세요" required></textarea>
+<div class="composer-bottom"><span id="char-count" class="muted">0 / 1000</span><button type="submit">등록</button></div></form>
+<p class="muted note">과제용 공개 데모입니다. 모든 댓글을 수정·삭제할 수 있습니다.</p>
+</section><div class="actions"><a th:href="@{/posts}">← 목록으로</a></div>
+<script th:src="@{/comments.js}" defer></script>
+</main><footer>Spring Boot · JPA · REST API 댓글 게시판</footer></body></html>

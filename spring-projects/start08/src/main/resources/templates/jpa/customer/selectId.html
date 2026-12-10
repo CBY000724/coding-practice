@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>고객 상세 정보 (JPA)</title>
+    <style>
+        #customers {
+            font-family: Arial, Helvetica, sans-serif;
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        #customers td, #customers th {
+            border: 1px solid #ddd;
+            padding: 12px;
+        }
+        #customers th {
+            width: 20%;
+            background-color: #04AA6D;
+            color: white;
+        }
+        input[type=text], input[type=number], input[type=datetime-local] {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+        .btn-submit { background-color: #04AA6D; color: white; padding: 10px 20px; border: none; cursor: pointer; }
+        .btn-back { background-color: #ccc; color: black; text-decoration: none; padding: 10px 20px; margin-left: 10px; }
+    </style>
+</head>
+<body>
+<h2>상세 조회 및 수정 (JPA)</h2>
+<!-- dto가 있을 때만 폼 렌더링 -->
+<div th:if="${dto != null}">
+    <form th:action="@{/jpa/customer/update}" method="post">
+        <input type="hidden" name="customerId" th:value="${dto.customerId}">
+        <table id="customers">
+            <tr>
+                <th>고유 번호</th>
+                <td th:text="${dto.customerId}"></td>
+            </tr>
+            <tr>
+                <th>이름</th>
+                <td><input type="text" name="name" th:value="${dto.name}"></td>
+            </tr>
+            <tr>
+                <th>나이</th>
+                <td><input type="number" name="age" th:value="${dto.age}"></td>
+            </tr>
+            <tr>
+                <th>키</th>
+                <td><input type="text" name="height" th:value="${dto.height}"></td>
+            </tr>
+            <tr>
+                <th>생일</th>
+                <td>
+                    <input type="datetime-local" name="birthday"
+                           th:value="${dto.birthday != null
+                                       ? #temporals.format(dto.birthday, 'yyyy-MM-dd''T''HH:mm:ss')
+                                       : ''}">
+                </td>
+            </tr>
+        </table>
+        <button type="submit" class="btn-submit">수정</button>
+        <a th:href="@{/jpa/customer/selectAll}" class="btn-back">목록으로</a>
+        <a th:href="@{/jpa/customer/delete(customerId=${dto.customerId})}"
+           class="btn-back"
+           onclick="return confirm('정말 삭제하시겠습니까?')">삭제</a>
+    </form>
+</div>
+
+<!-- dto가 없을 때 -->
+<div th:if="${dto == null}">
+    <p>존재하지 않는 고객입니다.</p>
+    <a th:href="@{/jpa/customer/selectAll}" class="btn-back">목록으로</a>
+</div>
+
+</body>
+
+</html>

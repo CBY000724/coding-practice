@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>File Upload</title>
+
+<style>
+iframe {
+	width: 0px;
+	height: 0px;
+	border: 0px;
+	display: none;
+}
+</style>
+</head>
+<body>
+	 <form id='form1' action="/upload" method="post"
+		enctype="multipart/form-data" target="uploadTarget">
+		<input type='file' name='file'> <input type='submit' value="Upload">
+	</form>
+
+	<iframe name="uploadTarget"></iframe>
+
+	<script>
+		function addFilePath(msg) {
+			alert(msg);
+			document.getElementById("form1").reset();
+		}
+	</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>06model</title>
+</head>
+<body>
+<h1>06model 화면</h1>
+
+<table border="1">
+    <tr>
+        <th>이름</th>
+        <th>나이</th>
+        <th>키</th>
+        <th>생년월일</th>
+    </tr>
+    <tr th:each="human : ${list}">
+        <td th:text="${human.name}"></td>
+        <td th:text="${human.age}"></td>
+        <td th:text="${human.height}"></td>
+        <td th:text="${human.birthday}"></td>
+    </tr>
+</table>
+</body>
+</html>

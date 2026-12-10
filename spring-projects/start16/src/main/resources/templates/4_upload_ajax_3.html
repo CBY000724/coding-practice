@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Ajax File Upload - Drag & Drop</title>
+
+<style>
+	.fileDrop {
+        width: 100%;
+        height: 200px;
+        border: 3px  solid red;
+    }
+
+    small {
+        margin-left: 3px;
+        font-weight: bold;
+        color: gray;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+	<h3>Ajax File Upload - Drag & Drop</h3>
+	<div class='fileDrop'></div>
+
+	<div class='uploadedList'></div>
+
+	<script>
+		// Drag & Drop 이벤트 막기 (브라우저 기본 동작 방지)
+		const fileDrop = document.querySelector(".fileDrop");
+
+		fileDrop.addEventListener("dragenter", function(event) {
+			event.preventDefault();
+		});
+
+		fileDrop.addEventListener("dragover", function(event) {
+			event.preventDefault();
+		});
+
+		// 파일 드롭 시 처리
+		fileDrop.addEventListener("drop", function(event){
+			event.preventDefault();
+
+			const files = event.dataTransfer.files;
+			const file = files[0];
+			const formData = new FormData();
+
+			formData.append("file", file);
+
+			fetch('/upload/ajax/drag-drop', {
+				method: 'POST',
+				body: formData
+			})
+			.then(response => response.text())
+			.then(data => {
+				// data는 저장된 파일명 (예: uuid_filename.jpg)
+				let str = "";
+				if(checkImageType(data)){
+					// 이미지인 경우 썸네일 표시
+					str = "<div><a href='/displayFile?fileName=" + getImageLink(data) + "'>"
+						  + "<img src='/displayFile?fileName=" + data + "'/>"
+						  + "</a><small data-src='" + data + "'>X</small></div>";
+				} else {
+					// 이미지가 아닌 경우 파일명 표시
+					str = "<div><a href='/displayFile?fileName=" + data + "'>"
+						  + getOriginalName(data) + "</a>"
+						  + "<small data-src='" + data + "'>X</small></div>";
+				}
+
+				// uploadedList에 추가
+				const div = document.createElement("div");
+				div.innerHTML = str;
+				document.querySelector(".uploadedList").appendChild(div.firstChild);
+			})
+			.catch(error => {
+				console.error('Error:', error);
+				alert("업로드 실패");
+			});
+		});
+
+		// 삭제 버튼(X) 클릭 이벤트 위임
+		document.querySelector(".uploadedList").addEventListener("click", function(event){
+			if(event.target.tagName === 'SMALL'){
+				const that = event.target;
+				const fileName = that.getAttribute("data-src");
+
+				const formData = new FormData();
+				formData.append("fileName", fileName);
+
+				fetch("/deleteFile", {
+					method: 'POST',
+					body: formData
+				})
+				.then(response => response.text())
+				.then(result => {
+					if(result == 'deleted'){
+						that.parentNode.remove();
+					}
+				});
+			}
+		});
+
+		function getOriginalName(fileName){
+			if(checkImageType(fileName)){
+				return;
+			}
+			const idx = fileName.indexOf("_") + 1;
+			return fileName.substr(idx);
+		}
+
+		function getImageLink(fileName){
+			if(!checkImageType(fileName)){
+				return;
+			}
+			// 썸네일 파일명(s_)을 원본 파일명으로 변환하는 로직이 필요하다면 여기서 처리
+			// 현재는 단순히 s_ 제거 로직이 들어있음
+			return fileName.replace("s_","");
+		}
+
+		function checkImageType(fileName){
+			const pattern = /jpg|gif|png|jpeg/i;
+			return fileName.match(pattern);
+		}
+	</script>
+
+</body>
+</html>

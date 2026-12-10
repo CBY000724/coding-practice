@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>고객 등록 (JPA)</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .container { width: 400px; margin: 0 auto; border: 1px solid #ddd; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h2 { color: #04AA6D; text-align: center; }
+
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+        .form-group input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+
+        .btn-group { text-align: center; margin-top: 20px; }
+        .btn-submit { background-color: #04AA6D; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        .btn-submit:hover { background-color: #038d5b; }
+        .btn-back { display: inline-block; margin-top: 15px; color: #666; text-decoration: none; font-size: 14px; }
+        .btn-back:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>신규 고객 등록 (JPA)</h2>
+
+    <form th:action="@{/jpa/customer/insert}" method="post">
+        <div class="form-group">
+            <label>이름</label>
+            <input type="text" name="name" placeholder="이름을 입력하세요" required>
+        </div>
+
+        <div class="form-group">
+            <label>나이</label>
+            <input type="number" name="age" placeholder="나이(숫자)를 입력하세요">
+        </div>
+
+        <div class="form-group">
+            <label>키</label>
+            <input type="text" name="height" placeholder="키(예: 175.5)를 입력하세요">
+        </div>
+
+        <div class="form-group">
+            <label>생일</label>
+            <input type="datetime-local" name="birthday" step="1" required>
+        </div>
+
+        <div class="btn-group">
+            <button type="submit" class="btn-submit">데이터 저장하기</button>
+            <br>
+            <a th:href="@{/jpa/customer/selectAll}" class="btn-back">목록으로 돌아가기</a>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>
