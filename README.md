@@ -14,7 +14,7 @@ Java와 웹 개발 실습을 기술별 브랜치에 정리했습니다. 아래 �
 
 ## 대표 프로젝트
 
-- [물품 공유·대여 플랫폼](https://github.com/CBY000724/share-platform/tree/develop/project)
-- [동네 행사 SNS](https://github.com/CBY000724/town_event_project3)
+- [물품 공유·대여 플랫폼(동네 빌림)](https://github.com/CBY000724/share-platform/tree/develop/project)
+- [동네 행사 SNS(동네행사)](https://github.com/CBY000724/town_event_project3)
 
-실습별 실행은 해당 폴더에서 진행합니다. DB와 환경변수가 필요한 예제에는 로컬 실습용 값을 설정하세요.
+
