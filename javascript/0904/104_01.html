@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function dayCount() {
+            let buyDay = document.getElementById("bDate1").value;
+            let now = document.getElementById("bDate2").value;
+
+            if (!buyDay || !now) {
+                alert("날짜를 입력해주세요");
+                return;
+            }
+
+            const startDay = new Date(buyDay);
+            const nowDay = new Date(now);
+
+            const diffTime = nowDay - startDay;
+            const diffDays = diffTime / (1000 * 60 * 60 * 24);
+
+            if (diffDays <= 30) {
+                alert("반품 가능");
+            } else {
+                alert("30일이 지나 반품 불가");
+            }
+        }
+
+
+    </script>
+</head>
+
+<body>
+    <h1>반품가능 여부 확인 프로그램</h1>
+    <div id="buy - time">
+        <label for="bDate1">구매일</label>
+        <input type="datetime-local" id="bDate1" step="1">
+    </div>
+    <div id="now">
+        <label for="bDate2">현재날짜</label>
+        <input type="datetime-local" id="bDate2" step="1">
+    </div>
+    <button onclick="dayCount()">반품가능여부 확인</button>
+
+</body>
+
+</html>

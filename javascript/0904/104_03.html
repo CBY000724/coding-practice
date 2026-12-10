@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function charge() {
+
+            const checkInDate = document.getElementById("bDate1");
+            const checkOutDate = document.getElementById("bDate2");
+            const headCount = document.getElementById("count");
+            const roomChoice = document.getElementById("room");
+            const roomService = document.querySelectorAll('input[name="roomservice"]:checked');
+
+
+            const roomPrices = { single: 100000, double: 150000, twin: 120000, party: 200000, suite: 250000 };
+
+            const roomType = document.querySelector('input[name="room"]:checked').value;
+
+            if (!checkInDate.value || !checkOutDate.value || !headCount.value || !roomType) {
+                alert("올바른 값을 입력하세요");
+                return;
+            }
+            const roomPrice = roomPrices[roomType];
+
+            const checkInTime = new Date(checkInDate.value);
+            const checkOutTime = new Date(checkOutDate.value);
+            const timeDiff = checkOutTime - checkInTime;
+            const baseFee = (timeDiff / (1000 * 60 * 60 * 24)) * roomPrice;
+
+            const servicePrices = { breakfast: 20000, lunch: 40000, dinner: 60000, snack: 30000, alcohol: 50000, morningCall: 0 };
+
+
+            let totalRoomServicePrice = 0;
+            for (let i = 0; i < roomService.length; i++) {
+                const serviceName = roomService[i].value;
+                const servicePrice = servicePrices[serviceName];
+                totalRoomServicePrice += servicePrice;
+            }
+
+
+            const totalFee = baseFee + totalRoomServicePrice;
+            document.getElementById('Fee').value = totalFee / 10000 + '만원';
+
+        }
+
+    </script>
+</head>
+
+<body>
+    <h1>휴먼 호텔 숙박 요금 계산 프로그램</h1>
+    <div id="checkin">
+        체크인:<label for="bDate1"></label>
+        <input type="date" id="bDate1" step="1">
+    </div>
+    <div id="checkout">
+        체크아웃:<label for="bDate2"></label>
+        <input type="date" id="bDate2" step="1">
+    </div>
+    인원 수:<input type="text" id="count" size="3">
+    <p>룸 선택</p>
+    <p>
+        <input type="radio" id="single" name="room" value="single">
+        <label for="single">싱글</label>
+        <input type="radio" id="double" name="room" value="double">
+        <label for="double">더블</label>
+        <input type="radio" id="twin" name="room" value="twin">
+        <label for="twin">트윈</label>
+        <input type="radio" id="party" name="room" value="party">
+        <label for="party">파티</label>
+        <input type="radio" id="sweet" name="room" value="suite">
+        <label for="suite">스위트</label>
+    </p>
+    <p>룸 서비스</p>
+    <div id="roomservice">
+        <input type="checkbox" id="breakfast" name="roomservice" value="breakfast">
+        <label for="breakfast">조식</label>
+        <input type="checkbox" id="lunch" name="roomservice" value="lunch">
+        <label for="lunch">중식</label>
+        <input type="checkbox" id="dinner" name="roomservice" value="dinner">
+        <label for="dinner">저녁</label>
+        <input type="checkbox" id="snack" name="roomservice" value="snack">
+        <label for="snack">과자</label>
+        <input type="checkbox" id="alcohol" name="roomservice" value="alcohol">
+        <label for="alcohol">술</label>
+        <input type="checkbox" id="morningCall" name="roomservice" value="morningCall">
+        <label for="morningCall">모닝콜</label>
+    </div>
+    <button onclick="charge()">숙박 요금 계산</button>
+    <input type="text" id="Fee">
+
+</body>
+
+</html>

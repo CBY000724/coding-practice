@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>getElementsByClassName 예제 3</title>
+    <script>
+        window.onload = function() {
+            const hideBtn = document.getElementById("hide-all");
+            const showBtn = document.getElementById("show-all");
+            const contents = document.getElementsByClassName("content-box");
+
+            hideBtn.onclick = function() {
+                for (let item of contents) {
+                    item.style.display = "none";
+                }
+            };
+
+            showBtn.onclick = function() {
+                for (let item of contents) {
+                    item.style.display = "block";
+                }
+            };
+        };
+    </script>
+    <style>
+        .content-box { border: 1px solid #000; margin: 5px; padding: 10px; }
+    </style>
+</head>
+<body>
+    <div class="content-box">첫 번째 박스</div>
+    <div class="content-box">두 번째 박스</div>
+    <div class="content-box">세 번째 박스</div>
+
+    <button id="hide-all">모두 숨기기</button>
+    <button id="show-all">모두 보이기</button>
+</body>
+</html>

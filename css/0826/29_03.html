@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        p[class ~= "bb"]{color:blue;}
+    </style>
+</head>
+<body>
+    <p class = "aa bb cc">blue선택됨</p>
+    <p class = "bb">blue선택됨</p>
+    <p class = "bbc">선택안됨</p>
+    <p class = "bb-cc">선택안됨</p>
+    <p class = "abb bbb cc">선택안됨</p>
+</body>
+</html>

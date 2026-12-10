@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        let a = parseInt(prompt("국어점수 입력"));
+        let b = parseInt(prompt("수학점수 입력"));
+        let c = parseInt(prompt("영어점수 입력"));
+        let avg = (a + b + c) / 3;
+        // if(avg >= 90){
+        //     alert("수");
+        // } else if(avg >= 80){
+        //     alert("우");
+        // } else if(avg >= 70){
+        //     alert("미");
+        // } else if(avg >= 60){
+        //     alert("양");
+        // } else {
+        //     alert("가");
+        // }
+
+        switch(true){
+            case (avg >= 90):
+                alert("수");
+                break;
+            case (avg >= 80):
+                alert("우");
+                break;
+            case (avg >= 70):
+                alert("미");
+                break;
+            case (avg >= 60):
+                alert("양");
+                break;
+            default:
+                alert("가");
+                break;
+            }
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

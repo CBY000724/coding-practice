@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // setTimeout(특정시간에 동작할 함수,함수를 실행시킬 시간);
+        var intervalId = setInterval(function(){
+            console.log("1초인사");
+        },1000)
+        
+        setTimeout(function(){
+            console.log("안녕하세요");
+            alert('타이머종료');
+            clearInterval(intervalId);
+        },10000)
+
+        
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

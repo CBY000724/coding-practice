@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        window.onload=function(){
+            var b2  = document.getElementById("b2");
+            b2.onclick = function(){
+                document.getElementById("output").innerHTML = "";
+                var totalChange = parseInt(document.getElementById("t1").value);
+                var change500 = totalChange / 500; //t2
+                var change100 = (totalChange % 500) / 100; //t3
+                totalChange = 0; //t1
+                document.getElementById("t1").value = totalChange;
+                document.getElementById("t2").value = Math.floor(change500);
+                document.getElementById("t3").value = Math.floor(change100);
+
+            }
+            var b1Arr = document.getElementsByClassName("b1");
+            for(let button of b1Arr){
+                button.onclick=function(){
+                    var change = parseInt(this.innerText);
+                    var t1 =  document.getElementById("t1");
+                    t1.value = parseInt(t1.value) + change;
+                }
+            }
+            var itemArr = document.getElementsByClassName("item");
+            for(let i = 0;i<itemArr.length;i++){
+                itemArr[i].addEventListener("click",function(){
+                    var t1 = document.getElementById("t1");
+                    var totalChange = parseInt(t1.value);
+                    var Change = parseInt(this.innerText);
+                    if(totalChange - Change < 0 ){
+                        alert("잔액 부족");
+                    } else {
+                        //구매 진행
+                        totalChange = totalChange - Change;
+                        t1.value=totalChange;
+
+                        var output = document.getElementById("output");
+                        output.innerHTML += "<img src="+this.getAttribute("data-mysrc")
+                        +" width = 150 height = 150>";
+
+                    }
+                })
+            }
+
+
+        }
+    </script>
+</head>
+<body>
+    <table width="700px" border="2">
+        <tr>
+            <td colspan = "4" >자 판 기</td>
+        </tr>
+        <tr>
+            <td>
+                <img src = "../img/cola.jpg" width="150px" height="150px"><br>
+                <button class = "item" data-mysrc = "../img/cola.jpg">1200원</button>
+            </td>
+            <td>
+                <img src = "../img/soda.jpg" width="150px" height="150px"><br>
+                <button class = "item" data-mysrc = "../img/soda.jpg">1100원</button>
+            </td>
+            <td>
+                <img src = "../img/fanta.jpg" width="150px" height="150px"><br>
+                <button class = "item" data-mysrc = "../img/fanta.jpg">1200원</button>
+            </td>
+            <td>
+                <button class = "b1">1000원</button><br>
+                <button class = "b1">500원</button><br>
+                <button class = "b1">100원</button><br>
+                <input id = "t1" type = "text" size = "3" value="0">원
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <img src = "../img/coffee.jpg" width="150px" height="150px"><br>
+                <button class = "item" data-mysrc = "../img/coffee.jpg">600원</button>
+            </td>
+            <td>
+                <img src = "../img/coffee.jpg" width="150px" height="150px"><br>
+                <button class = "item" data-mysrc = "../img/coffee.jpg">600원</button>
+            </td>
+            <td>
+                <img src = "../img/coffee.jpg" width="150px" height="150px"><br>
+                <button class = "item" data-mysrc = "../img/coffee.jpg">600원</button>
+            </td>
+            <td>
+                <button id = "b2">잔돈 반환</button><br>
+            </td>
+        </tr>
+        <tr>
+            <td colspan = "3" id = "output">
+
+            </td>
+            <td>
+                500원<input id = "t2" type = "text" size = "3" value="0">개<br>
+                100원<input id = "t3" type = "text" size = "3" value="0">개
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

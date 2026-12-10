@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function f1(event){
+            alert('클릭 '+event.clientX +":"+event.clientY);
+        }
+        function f2(){
+            alert('마우스 오버');
+        }
+    </script>
+</head> 
+<body>
+    <button onclick="f1(event)" onmouseover="f2()">버튼</button>
+</body>
+</html>

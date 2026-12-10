@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>정규식 사용자 입력 검증</title>
+  <style>
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+    input {
+      padding: 8px;
+      width: 250px;
+      font-size: 14px;
+    }
+    .message {
+      margin-top: 5px;
+      font-size: 12px;
+    }
+    .valid {
+      color: green;
+    }
+    .invalid {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+
+
+  <h2>회원가입 입력 검증</h2>
+
+
+  <div class="form-group">
+    <label for="email">이메일</label>
+    <input type="text" id="email" placeholder="example@domain.com">
+    <div id="emailMsg" class="message"></div>
+  </div>
+
+
+  <div class="form-group">
+    <label for="phone">전화번호</label>
+    <input type="text" id="phone" placeholder="010-1234-5678">
+    <div id="phoneMsg" class="message"></div>
+  </div>
+
+
+  <button id="submitBtn">제출하기</button>
+
+
+  <script>
+    // 1. 정규표현식 정의
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    const phoneRegex = /^01[016789]-?\d{3,4}-?\d{4}$/;
+
+
+    // 2. DOM 요소 가져오기
+    const emailInput = document.getElementById('email');
+    const phoneInput = document.getElementById('phone');
+    const emailMsg = document.getElementById('emailMsg');
+    const phoneMsg = document.getElementById('phoneMsg');
+    const submitBtn = document.getElementById('submitBtn');
+
+
+    // 3. test() 메소드를 사용한 검증 함수
+    function validate(inputElement, regex, msgElement, successText, failText) {
+      const value = inputElement.value.trim();
+
+
+      // 입력값이 비어있는 경우
+      if (value === '') {
+        msgElement.textContent = '';
+        msgElement.className = 'message';
+        return false;
+      }
+
+
+      // RegExp.prototype.test()를 통한 정규식 패턴 검사
+      const isValid = regex.test(value);
+
+
+      if (isValid) {
+        msgElement.textContent = successText;
+        msgElement.className = 'message valid';
+      } else {
+        msgElement.textContent = failText;
+        msgElement.className = 'message invalid';
+      }
+
+
+      return isValid;
+    }
+
+
+    // 4. 이벤트 리스너 등록 (실시간 검증)
+    emailInput.addEventListener('input', () => {
+      validate(emailInput, emailRegex, emailMsg, '올바른 이메일 형식입니다.', '이메일 형식이 올바르지 않습니다.');
+    });
+
+
+    phoneInput.addEventListener('input', () => {
+      validate(phoneInput, phoneRegex, phoneMsg, '올바른 전화번호 형식입니다.', '전화번호 형식이 올바르지 않습니다.');
+    });
+
+
+    // 5. 제출 버튼 클릭 시 전체 검증
+    submitBtn.addEventListener('click', () => {
+      const isEmailValid = validate(emailInput, emailRegex, emailMsg, '올바른 이메일 형식입니다.', '이메일 형식이 올바르지 않습니다.');
+      const isPhoneValid = validate(phoneInput, phoneRegex, phoneMsg, '올바른 전화번호 형식입니다.', '전화번호 형식이 올바르지 않습니다.');
+
+
+      if (isEmailValid && isPhoneValid) {
+        alert('성공적으로 제출되었습니다.');
+      } else {
+        alert('입력 정보를 다시 확인해 주세요.');
+      }
+    });
+  </script>
+
+
+</body>
+</html>

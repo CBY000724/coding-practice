@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>getElementsByTagName 예제 1</title>
+    <script>
+        window.onload = function() {
+            // 모든 <li> 태그 요소를 가져옵니다.
+            var listItems = document.getElementsByTagName("li");
+
+            for (var i = 0; i < listItems.length; i++) {
+                // 각 항목의 텍스트 앞에 인덱스 번호를 추가합니다.
+                listItems[i].innerText = (i + 1) + ". " + listItems[i].innerText;
+                listItems[i].style.color = "darkblue";
+            }
+        };
+    </script>
+</head>
+<body>
+    <ul>
+        <li>사과</li>
+        <li>바나나</li>
+        <li>오렌지</li>
+        <li>딸기</li>
+    </ul>
+</body>
+</html>

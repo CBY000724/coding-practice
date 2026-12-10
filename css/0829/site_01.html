@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Trend Main Page</title>
+    <style>
+        :root {
+            --bg-color: #0b0f17;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --primary-accent: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+        }
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+
+        /* 배경 세련된 그라데이션 블러 효과 */
+        .glow-bg {
+            position: absolute;
+            top: -20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: var(--primary-accent);
+            filter: blur(160px);
+            opacity: 0.25;
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+
+        /* 네비게이션 바 */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--primary-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+
+        .nav-links a {
+            color: var(--text-sub);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+
+        /* 히어로 섹션 */
+        .hero {
+            text-align: center;
+            padding: 6rem 1rem 4rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: #a855f7;
+            font-size: 0.875rem;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+
+
+        .gradient-text {
+            background: var(--primary-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-sub);
+            margin-bottom: 2.5rem;
+            word-break: keep-all;
+        }
+
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+
+        .btn-primary {
+            padding: 0.875rem 2rem;
+            border-radius: 0.75rem;
+            background: var(--primary-accent);
+            color: white;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(168, 85, 247, 0.4);
+        }
+
+
+        .btn-secondary {
+            padding: 0.875rem 2rem;
+            border-radius: 0.75rem;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            font-weight: 600;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: background 0.3s;
+        }
+
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+
+        /* 기능 카드 섹션 (글래스모피즘 적용) */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 5%;
+        }
+
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 2rem;
+            border-radius: 1rem;
+            backdrop-filter: blur(12px);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(168, 85, 247, 0.4);
+        }
+
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+
+        .card p {
+            color: var(--text-sub);
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+
+    <div class="glow-bg"></div>
+
+
+    <nav>
+        <div class="logo">NEXT AI</div>
+        <ul class="nav-links">
+            <li><a href="#">기능</a></li>
+            <li><a href="#">솔루션</a></li>
+            <li><a href="#">요금제</a></li>
+        </ul>
+    </nav>
+
+
+    <section class="hero">
+        <span class="badge">NEW 차세대 AI 플랫폼 출시</span>
+        <h1>차세대 기술로 만드는<br><span class="gradient-text">스마트한 미래</span></h1>
+        <p>복잡한 데이터 분석부터 업무 자동화까지, 한 번의 클릭으로 혁신적인 비즈니스 성장을 경험해 보세요.</p>
+        <div class="btn-group">
+            <button class="btn-primary">무료로 시작하기</button>
+            <button class="btn-secondary">데모 보기</button>
+        </div>
+    </section>
+
+
+    <section class="features">
+        <div class="card">
+            <h3>초고속 데이터 처리</h3>
+            <p>실시간 데이터 파이프라인을 구축하여 처리 속도를 최적화합니다.</p>
+        </div>
+        <div class="card">
+            <h3>스마트 자동화</h3>
+            <p>반복적인 작업은 AI에게 맡기고 생산성을 극대화해 보세요.</p>
+        </div>
+        <div class="card">
+            <h3>강력한 보안 시스템</h3>
+            <p>엔터프라이즈급 암호화 기술로 귀사의 데이터를 안전하게 보호합니다.</p>
+        </div>
+    </section>
+
+
+</body>
+</html>

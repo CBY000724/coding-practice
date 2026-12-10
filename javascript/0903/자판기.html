@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        window.onload = function(){
+            function moneyInput(){
+                let change = parseInt(this.innerText);
+                let moneyView = document.getElementById("inputView");
+                moneyView.value = change + parseInt(moneyView.value);
+            }
+            let moneyInputButtons = document.getElementsByClassName("moneyInput");
+            for(let button of moneyInputButtons){
+                button.onclick = moneyInput;
+            }
+
+            let itemButtons = document.getElementsByClassName("btn");
+            for(let i = 0;i < itemButtons.length;i++){
+                itemButtons[i].addEventListener('click',itemInput);
+            }
+
+            let moneyChangeButton = document.getElementsByClassName("moneyChange")[0];
+            moneyChangeButton.onclick = function(){
+                document.getElementById("output").innerHTML="";
+
+                let totalChange = parseInt(document.getElementById("inputView").value);
+                let change500 = parseInt(totalChange / 500);
+                let change100 = parseInt(totalChange % 500 / 100);
+
+                document.getElementById("change500").value = change500;
+                document.getElementById("change100").value = change100;
+                document.getElementById("inputView").value = 0;
+            }
+
+           
+
+            function itemInput(){
+                let inputView = document.getElementById("inputView");
+                let totalChange = parseInt(inputView.value);
+                let itemChange = parseInt(this.innerText);
+                if(totalChange - itemChange < 0){
+                    alert("잔액 부족");
+                } else {
+                    totalChange = totalChange - itemChange;
+                    inputView.value = totalChange;
+                    let output = document.getElementById("output");
+                    output.innerHTML += '<img src="'+this.getAttribute("money-src")+'"width="150px" height="150px">';
+                }
+            }
+
+            function changeInput(){
+                let change = parseInt(this.innerText);
+                let inputView = document.getElementById("inputView");
+                inputView.value = change + parseInt(inputView.value);
+            }
+
+        }
+    </script>
+    <style>
+        td{
+            text-align: center;
+        }
+        td:not(#output) img{
+            display:block;
+            margin: 0 auto 10px auto;
+        }
+        #output img{
+            display:inline-block;
+            margin:5px;
+        }
+        td:not(#output) button{
+            display:block;
+            margin: 0 auto;
+        }
+    </style>
+
+</head>
+<body>
+    <table width="800px" border = "4px">
+        <tr >
+            <td colspan="4" align = "center" bgcolor = "lightgray"><big><big><big>자판기</big></big></big></td>
+        </tr>
+        <tr>
+            <td align = "center">
+                <img src = "../img/cola.jpg" width="150px" height="150px">
+                <button class = "btn" money-src = "../img/cola.jpg">1200원</button>
+            </td>
+            <td align = "center">
+                <img src = "../img/soda.jpg" width="150px" height="150px">
+                <button class = "btn" money-src = "../img/soda.jpg">1100원</button>
+            </td>
+            <td align = "center">
+                <img src = "../img/fanta.jpg" width="150px" height="150px">
+                <button class = "btn" money-src = "../img/fanta.jpg">1200원</button>
+            </td>
+            <td align = "center">
+                <ul style = "list-style: none; padding: 0; margin: 0;">
+                    <li><button class = "moneyInput">1000원</button></li>
+                    <li><button class = "moneyInput">500원</button></li>
+                    <li><button class = "moneyInput">100원</button></li>
+                    <li><input type ="text" id = "inputView" value = "0" size = "5">원</li>
+                </ul>
+            </td>
+        </tr>
+        <tr>
+            <td align = "center">
+                <img src = "../img/coffee.jpg" width="150px" height="150px">
+                <button class = "btn" money-src = "../img/coffee.jpg">400원</button>
+            </td>
+            <td align = "center">
+                <img src = "../img/coffee.jpg" width="150px" height="150px" >
+                <button class = "btn" money-src = "../img/coffee.jpg">400원</button>
+            </td>
+            <td align = "center">
+                <img src = "../img/coffee.jpg" width="150px" height="150px">
+                <button class = "btn" money-src = "../img/coffee.jpg">400원</button>
+            </td>
+            <td align = "center">
+                <button class = "moneyChange">잔돈 반환</button>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" id="output">
+            </td>
+            <td>
+                500원<input id="change500" type="text" value="0" size="5">개<br>
+                100원<input id="change100" type="text" value="0" size="5">개<br>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

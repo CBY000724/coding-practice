@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+    <script>
+        window.onload = function () {
+            //body 요소의 모든 자식을 출력
+            var body = document.body.children;
+            console.log(body);
+            var myUl = document.getElementsByTagName('ul')[0];
+            console.log(myUl);
+
+            var myLi = myUl.children;
+            console.log(myLi);
+
+            for (let i = 0; i < myLi.length; i++) {
+                console.log(myLi[i].innerHTML);
+            }
+
+            console.log(myUl.firstChild);
+            console.log(myUl.children[0].parentNode);
+
+            let orange = document.getElementsByTagName('li')[1];
+            console.log(orange.innerHTML);
+            console.log(orange.previousSibling.innerHTML);
+            console.log(orange.nextSibling.innerHTML);
+
+            let newNode = document.createElement('li');
+            let newText = document.createTextNode("수박");
+
+            newNode.appendChild(newText);
+            console.log(newNode);
+
+            myUl.appendChild(newNode);
+
+            myUl.insertBefore(newNode, orange);
+
+            myUl.removeChild(newNode);
+
+        }
+    </script>
+</head>
+
+<body>
+    <div>
+        <p>과일리스트</p>
+        <ul><li>사과</li><li>오렌지</li><li>바나나</li></ul>
+    </div>
+</body>
+
+
+</html>

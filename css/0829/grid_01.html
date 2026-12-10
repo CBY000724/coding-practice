@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #wrap{
+            width:320px;
+            margin: 0 auto;
+        }
+        #head{
+            display:grid;
+            grid-template-columns: repeat(3, 100px);
+            gap: 10px;
+            margin-bottom:10px;
+        }
+        #head1{
+            background-color:red;
+            height:100px;
+        }
+        #head2{
+            background-color:orange;
+        }
+        #head3{
+            background-color:yellow;
+        }
+        #content{
+            display:grid;
+            gap:10px;
+            grid-template-columns: 210px 100px;
+        }
+        #main{
+            display:grid;
+            grid-template-columns:repeat(2,100px);
+            gap:10px;
+        }
+        #main1{
+            grid-column:1/span 2;
+            background-color:green;
+            height:100px;
+        }
+        #main2{
+            background-color:blue;
+            height:100px;
+
+        }
+        #main3{
+            background-color:navy;
+            height:100px;
+        }
+        #side{
+            background-color:purple;
+            height:210px;
+        }
+    </style>
+</head>
+<body>
+    <div id = "wrap">
+        <div id = "head">
+            <div id = "head1">1</div>
+            <div id = "head2">2</div>
+            <div id = "head3">3</div>
+        </div>
+        <div id = "content">
+            <div id = "main">
+                <div id = "main1">4</div>
+                <div id = "main2">5</div>
+                <div id = "main3">6</div>
+            </div>
+            <div id = "side">7</div>
+        </div>
+    </div>
+</body>
+</html>

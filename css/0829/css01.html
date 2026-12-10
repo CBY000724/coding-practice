@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+* {
+  box-sizing: border-box;
+}
+
+.row::after {
+  content: "";
+  clear: both;
+  display: block;
+}
+
+[class*="col-"] {
+  float: left;
+  padding: 15px;
+}
+
+.header {
+  background-color: #FF8F00; /* 가을색 */
+  color: #fff;
+  padding: 15px;
+}
+
+.menu ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu li {
+  padding: 8px;
+  margin-bottom: 7px;
+  background-color: #FFC107; /* 밝은 가을색 */
+  color: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+}
+
+.menu li:hover {
+  background-color: #FFA000; /* 강조된 가을색 */
+}
+
+.aside {
+  background-color: #FFC107; /* 밝은 가을색 */
+  padding: 15px;
+  color: #fff;
+  text-align: center;
+  font-size: 14px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+}
+
+.footer {
+  background-color: #FFA000; /* 강조된 가을색 */
+  color: #fff;
+  text-align: center;
+  font-size: 12px;
+  padding: 15px;
+}
+
+/* For desktop: */
+.col-1 {width: 8.33%;}
+.col-2 {width: 16.66%;}
+.col-3 {width: 25%;}
+.col-4 {width: 33.33%;}
+.col-5 {width: 41.66%;}
+.col-6 {width: 50%;}
+.col-7 {width: 58.33%;}
+.col-8 {width: 66.66%;}
+.col-9 {width: 75%;}
+.col-10 {width: 83.33%;}
+.col-11 {width: 91.66%;}
+.col-12 {width: 100%;}
+
+@media only screen and (max-width: 768px) {
+  /* For mobile phones: */
+  [class*="col-"] {
+    width: 100%;
+  }
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>가을과일마을</h1>
+</div>
+<div class="row">
+  <div class="col-3 menu">
+    <ul>
+      <li>사과</li>
+      <li>바나나</li>
+      <li>오렌지</li>
+      <li>포도</li>
+    </ul>
+  </div>
+
+  <div class="col-6">
+    <h1>사과</h1>
+    <p>사과는 다양한 색과 맛을 가진 맛있는 과일로, 비타민과 식이섬유를 풍부하게 함유하고 있어 건강한 간식입니다.</p>
+  </div>
+
+  <div class="col-3">
+    <div class="aside">
+      <h2>이점</h2>
+      <p>사과는 심장 건강을 개선하고 체중 감량을 돕고 면역 체계를 강화하는 데 도움이 됩니다.</p>
+      <h2>다양한 종류</h2>
+      <p>주로 볼 수 있는 사과 종류로는 레드 디리셔스, 그랜니 스미스, 후지가 있습니다.</p>
+    </div>
+  </div>
+</div>
+<div class="footer">
+  <p>화면 크기를 조절하여 콘텐츠가 크기에 따라 어떻게 반응하는지 확인해보세요.</p>
+</div>
+</body>
+</html>

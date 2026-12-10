@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function charge() {
+            let price = parseInt(document.getElementById("price").value);
+            let startTime = document.getElementById("bDate1").value;
+            let now = document.getElementById("bDate2").value;
+
+            if (!startTime || !now) {
+                alert("날짜를 입력해주세요");
+                return;
+            }
+            const start = new Date(startTime);
+            const end = new Date(now);
+
+            const diffTime = end - start;
+            if (diffTime < 0) {
+                alert("현재시간이 시작시간보다 빠릅니다");
+                return;
+            }
+            const diffHour = diffTime / (1000 * 60 * 60);
+            const hours = Math.floor(diffHour);
+            const totalFee = hours * price;
+
+            alert("금액: " + totalFee + "원");
+        }
+
+
+    </script>
+</head>
+
+<body>
+    <h1>PC방 요금 계산</h1>
+    시간당요금<input id="price" type="text" value=0>원
+    <div id="buy - time">
+        <label for="bDate1">시작시간</label>
+        <input type="datetime-local" id="bDate1" step="1">
+    </div>
+    <div id="now">
+        <label for="bDate2">현재시간</label>
+        <input type="datetime-local" id="bDate2" step="1">
+    </div>
+    <button onclick="charge()">요금계산</button>
+    </div>
+
+</body>
+
+</html>

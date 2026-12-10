@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        let resultStr = "";
+        let count = 0;
+        resultStr+="<table border = 1 width = 20%>";
+        //<tr><td></td><td></td><td></td><td></td><td></td></tr>
+
+        for(let j = 0;j<5;j++){
+            resultStr+="<tr>";
+                for(let i = 0;i<5;i++){
+                    resultStr+="<td>"+count+"</td>"; //(j*5 + i)
+                    count=count+1;
+                }
+            resultStr+="</tr>";
+        }   
+        
+        resultStr+="</table>";
+        document.write(resultStr);
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

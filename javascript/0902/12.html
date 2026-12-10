@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>getElementsByTagName 예제 2</title>
+    <script>
+        window.onload = function() {
+            var toggleBtn = document.getElementById("master-btn");
+
+            toggleBtn.onclick = function() {
+                // 문서 내의 모든 <button> 태그를 찾습니다.
+                var allButtons = document.getElementsByTagName("button");
+
+                for (var btn of allButtons) {
+                    // 마스터 버튼 자기 자신은 제외하고 나머지 버튼들을 비활성화/활성화 토글
+                    if (btn.id !== "master-btn") {
+                        btn.disabled = !btn.disabled;
+                    }
+                }
+            };
+        };
+    </script>
+</head>
+<body>
+    <button id="master-btn">모든 버튼 상태 전환</button>
+    <hr>
+    <button>저장</button>
+    <button>삭제</button>
+    <button>수정</button>
+</body>
+</html>

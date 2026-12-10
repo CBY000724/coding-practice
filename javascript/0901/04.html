@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        document.write(10, typeof(10), "<br>");
+        document.write(10.1, typeof(10.1), "<br>");
+        var myNum = 10;
+        document.write(myNum, typeof(myNum), "<br>");
+        myNum = 10.1;
+        document.write(myNum, typeof(myNum), "<br>");
+
+        var myBoolean = true;
+        document.write(myBoolean, typeof(myBoolean), "<br>");
+        myBoolean = false;
+        document.write(myBoolean, typeof(myBoolean), "<br>");
+
+        var myString = "hello";
+        document.write(myString, typeof(myString), "<br>");
+
+        var myArray = ["A", "B", "C"];
+        document.write(myArray[0], "<br>");
+        myArray[0] = "D";
+        document.write(myArray[0], "<br>");
+        document.write(myArray, typeof(myArray), "<br>");
+
+        var myPerson = {
+            firstName: "John",
+            age: 40,
+            eyeColor: "blue"
+        };
+        document.write(myPerson.firstName, myPerson.age, myPerson.eyeColor, "<br>");
+        myPerson.age = 50;
+        document.write(myPerson.firstName, myPerson.age, myPerson.eyeColor, "<br>");
+        document.write(myPerson, typeof(myPerson), "<br>");
+        console.log(myPerson);
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

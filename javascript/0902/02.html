@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function greet(name){
+            return "안녕"+name;
+        }
+        console.log(greet('홍길동'));
+
+        // let myGreet = name =>{
+        //     return "myGreet: 안녕 "+name;
+        // };
+        let myGreet = name => "myGreet: 안녕 "+name;
+        console.log(greet('홍길동'));
+        console.log(myGreet('홍길순'));
+
+        //화살표 함수는 (매개변수) => {로직}으로 구현한다.
+        //매개변수는 소괄호로 묶고 로직은 중괄호로 묶는다.
+        //매개변수가 하나이면 소괄호를 생략할수있다.
+        //로직이 한줄이면 중괄호와 리턴값을 생략할수있다.
+
+        const nums = [1,2,3,4,5,6,7];
+        //3보다 큰 배열로 만들기
+        // const newNums = nums.filter(function(n){
+        //     return n > 3;
+        // });
+        //     const newNums = nums.filter((n)=>{
+        //     return n > 3;
+        // });
+            const newNums = nums.filter(n=> n > 3);
+        console.log(newNums);
+
+        const createUser = (name,age) => ({name,age});
+        console.log(createUser("영희", 25));
+
+        const arr = [10,20,30];
+        const sum = arr.reduce((acc, cur) => acc + cur, 0);
+        console.log(sum);
+        
+        setTimeout(() => {
+            console.log("3초 뒤 출력");
+        }, 3000);
+
+        const calculateArea = (width, height) => {
+            return width * height;
+        };
+        console.log(calculateArea(5,4));
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+        }
+        .glass1{
+            left:50px;
+            top:0px;
+            position:relative;
+            z-index:4;
+        }
+        .glass2{
+            left:310px;
+            top:70px;
+            position:absolute;
+            z-index:2;
+        }
+        .glass3{
+            left:390px;
+            top:200px;
+            position:absolute;
+            z-index:3;
+        }
+        .glass4{
+            left:460px;
+            top:100px;
+            position:absolute;
+            z-index:2;
+        }
+        .line1{
+            background-color: #EF899A;
+            width:600px;
+            height:40px;
+            position:absolute;
+            top:0px;
+            left:300px;
+            z-index:1;
+        }
+        .line2{
+            background-color: #5AB1CA;
+            width:600px;
+            height:22px;
+            position:absolute;
+            top:40px;
+            left:300px;
+            z-index:1;
+        }
+    </style>
+</head>
+<body>
+    <div class = "glass glass1"><img src="../img/title_layer.gif">
+    <div class = "glass glass2"><img src="../img/glass1.gif"></div>
+    <div class = "glass glass3"><img src="../img/glass2.gif"></div>
+    <div class = "glass glass4"><img src="../img/glass3.gif"></div>
+    <div class = "line line1"></div>
+    <div class = "line line2"></div>
+    </div>
+</body>
+</html>

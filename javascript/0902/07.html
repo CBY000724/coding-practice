@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        window.onload=function(){
+            // document.getElementById("myElement").onclick=function(){
+            //     alert('클릭');
+            // };
+            var myE1 = document.getElementById("myElement");
+            myE1.onclick=function(){
+                alert('클릭1');
+            };
+            // document.getElementByClassName("myClass").onclick=function(){
+            //     alert('클릭');
+            // };
+            let myE2 = document.getElementsByClassName("myClass");//배열
+            // myE2[0].onclick=function(){
+            //     alert('클릭2');
+            // };
+            // myE2[1].onclick=function(){
+            //     alert('클릭3');
+            // };
+
+            for(let element of myE2){
+                element.onclick=function(){
+                    alert('클릭4');
+                }
+            }
+
+            var myE3 = document.getElementsByTagName("h1");
+            for(let element of myE3){
+                element.onclick=function(){
+                    alert('클릭5');
+                }
+            }
+            
+            var myE4 = document.querySelector("div.myClass");
+            myE4.onclick=function(){
+                alert("div.myClass");
+            }
+
+            var myE5 = document.querySelectorAll("div.myClass");
+            myE5.forEach(function(element){
+                element.onclick = function(){
+                    alert('selector All forEach');
+                }
+            })
+        }
+    </script>
+</head>
+<body>
+    <div id = "myElement">안녕하세요!</div>
+    <p class = "myClass">첫 번째 문단</p>
+    <p class = "myClass">두 번째 문단</p>
+    <h1>첫번째 h1</h1>
+    <h1>두번째 h1</h1>
+    <div class = "myClass">1myClass Div</div>
+    <div class = "myClass">2myClass Div</div>
+</body>
+</html>

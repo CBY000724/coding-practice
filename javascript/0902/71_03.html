@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>window.onload 예제 3</title>
+    <script>
+        window.onload = function() {
+            var calcBtn = document.getElementById("calc-btn");
+            
+            calcBtn.onclick = function() {
+                var num1 = document.getElementById("number1").value;
+                var num2 = document.getElementById("number2").value;
+                var display = document.getElementById("display");
+
+                var sum = Number(num1) + Number(num2);
+                display.innerText = "합계: " + sum;
+            };
+        };
+    </script>
+</head>
+<body>
+    <h2>간단한 덧셈 계산기</h2>
+    <input type="number" id="number1" placeholder="숫자 1"> +
+    <input type="number" id="number2" placeholder="숫자 2">
+    <button id="calc-btn">더하기</button>
+    <h3 id="display">결과가 여기에 표시됩니다.</h3>
+</body>
+</html>

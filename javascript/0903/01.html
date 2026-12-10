@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        window.onload=function(){
+            var changeInputButtons = document.getElementsByClassName("changeInput");
+            for(let button of changeInputButtons){
+                button.onclick=function(){
+                    var change = parseInt(this.innerText);
+                    var changeView =  document.getElementById("changeView");
+                    changeView.value = parseInt(changeView.value) + change;
+                }
+            }
+            var itemButtons = document.getElementsByClassName("item");
+            for(let i = 0;i<itemButtons.length;i++){
+                itemButtons[i].addEventListener("click",function(){
+                    var changeView = document.getElementById("changeView");
+                    var totalChange = parseInt(changeView.value);
+                    var itemChange = parseInt(this.innerText);
+                    if(totalChange - itemChange < 0 ){
+                        alert("잔액 부족");
+                    } else {
+                        //구매 진행
+                        totalChange = totalChange - itemChange;
+                        changeView.value=totalChange;
+
+                    }
+                })
+            }
+
+        }
+    </script>
+</head>
+<body>
+    <table width="600px" border="2">
+        <tr>
+            <td colspan = "4" >자 판 기</td>
+        </tr>
+        <tr>
+            <td>
+                <img src = "../img/cola.jpg" width="150px" height="150px"><br>
+                <button class = "item">1200원</button>
+            </td>
+            <td>
+                <img src = "../img/soda.jpg" width="150px" height="150px"><br>
+                <button class = "item" >1100원</button>
+            </td>
+            <td>
+                <img src = "../img/fanta.jpg" width="150px" height="150px"><br>
+                <button class = "item">1200원</button>
+            </td>
+            <td>
+                <button class = "changeInput">1000원</button><br>
+                <button class = "changeInput">500원</button><br>
+                <button class = "changeInput">100원</button><br>
+                <input id = "changeView" type = "text" size = "3" value="0">원
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <img src = "../img/coffee.jpg" width="150px" height="150px"><br>
+                <button class = "item">600원</button>
+            </td>
+            <td>
+                <img src = "../img/coffee.jpg" width="150px" height="150px"><br>
+                <button class = "item">600원</button>
+            </td>
+            <td>
+                <img src = "../img/coffee.jpg" width="150px" height="150px"><br>
+                <button class = "item">600원</button>
+            </td>
+            <td>
+                <button >잔돈 반환</button><br>
+            </td>
+        </tr>
+        <tr>
+            <td colspan = "3">
+
+            </td>
+            <td>
+                500원<input type = "text" size = "3" value="0">개<br>
+                100원<input type = "text" size = "3" value="0">개
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

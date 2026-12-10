@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div {
+    width: 200px; height: 100px; color: blue;
+    background:white; opacity: 0.9;
+}
+        div:hover {/* 가상 클래스 */
+            width: 400px; height: 50px; color: red;
+            background: yellow; opacity: 0.5;
+            transition: all 1.5s linear 0.5s;
+}
+
+    </style>
+</head>
+<body>
+    <div>
+  DIV에 마우스가 올라가면 div:hover상태로<br>
+  마우스가 빠져나오면 div상태로 변경된다.
+    </div>
+
+</body>
+</html>

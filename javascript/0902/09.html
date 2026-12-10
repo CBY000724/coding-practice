@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>getElementsByClassName 예제 2</title>
+    <script>
+        window.onload = function() {
+            const btn = document.getElementById("update-btn");
+
+            btn.onclick = function() {
+                const fruits = document.getElementsByClassName("fruit");
+                
+                // for...of 문을 사용한 반복 처리
+                for (let fruit of fruits) {
+                    fruit.innerText += " (신선함)";
+                    fruit.style.color = "green";
+                }
+            };
+        };
+    </script>
+</head>
+<body>
+    <ul>
+        <li class="fruit">사과</li>
+        <li class="fruit">배</li>
+        <li>당근 (채소)</li>
+        <li class="fruit">포도</li>
+    </ul>
+    <button id="update-btn">과일만 업데이트</button>
+</body>
+</html>

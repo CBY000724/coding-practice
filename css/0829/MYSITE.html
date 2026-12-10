@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>내 첫 번째 웹사이트</title>
+    <style>
+        /* [1] 기본 초기화 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        /* [1] body 전체에 고급스러운 다크 메탈/오로라 그라데이션 적용 */
+        body {
+            background-color: #0b0f17;
+            /* 대각선 방향의 깊이감 있는 은은한 다크 그라데이션 */
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.12) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.15) 0px, transparent 50%),
+                linear-gradient(135deg, #0f172a 0%, #020617 100%);
+            background-attachment: fixed; /* 스크롤해도 배경 고정 */
+            color: #f1f5f9;
+        }
+        #wrap {
+            width: 1000px;
+            margin: 40px auto;
+            /* 반투명 다크 글래스 느낌 */
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(12px); /* 배경 은은하게 블러 처리 */
+            border: 1px solid rgba(255, 255, 255, 0.1); /* 은은한 흰색 얇은 테두리 */
+            border-radius: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+
+        /* [3] 헤더 영역 다크 스타일 */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+            padding: 0 24px;
+            background: rgba(2, 6, 23, 0.5);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 20px; /* 메뉴 항목 간격 */
+            list-style: none;
+        }
+
+        /* [4] 히어로 배너 영역 그라데이션 */
+        .hero {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 220px;
+            /* 텍스트가 돋보이는 어두운 네온 그라데이션 */
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 24px;
+        }
+
+        /* [5] 본문 영역 (Grid: 2열 구조 - 콘텐츠 영역 + 사이드바) */
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 280px; /* 1fr: 남은 공간 전체, 사이드바: 280px */
+            gap: 20px;
+            padding: 0 20px 20px 20px;
+        }
+
+        /* 콘텐츠 내부 카드 목록 (Grid: 3열 카드 배치) */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+      /* [5] 카드 영역 요새 트렌드 (Glassmorphism 다크 카드) */
+        /* [수정] 카드 배경을 밝은 그레이/블루 톤으로 변경 */
+        .card {
+            height: 180px;
+            background: #f8fafc; /* 깔끔한 밝은 톤 */
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        .card a {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+        /* [추가] 카드 내부 이미지 감싸는 박스 (높이 조절) */
+        /* [수정] 카드 내부 여백 및 배경 정돈 */
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* 원래 잘 맞았던 속성 */
+            transition: transform 0.4s ease;
+        }
+
+        /* [추가] 카드 이미지 기본 설정 */
+       /* [수정] 이미지 자체 크기 조절 */
+        .card-img img {
+         
+            /* 이미지 비율을 깨뜨리지 않고 상자 안에 맞춤 */
+            transition: transform 0.4s ease;
+        }
+        /* [추가] 카드 내부 텍스트 박스 */
+        .card-info {
+            padding: 14px;
+            color: #e2e8f0;
+        }
+        .card-info h4 {
+            color: #ffffff;
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+        .card-info p {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+        /* 1. 마우스를 올렸을 때 전체 카드가 위로 6px 살짝 떠오름 */
+       /* 호버 시 살짝 떠오르면서 밝은 네온 효과 */
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px -5px rgba(56, 189, 248, 0.3);
+        }
+        /* 2. 마우스를 올렸을 때 내부 이미지가 1.1배 살짝 확대됨 */
+        .card:hover .card-img img {
+            transform: scale(1.1);
+        }
+        
+        /* 사이드바 */
+        aside {
+            background: rgba(30, 41, 59, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #94a3b8;
+            padding: 20px;
+            border-radius: 12px;
+        }
+        aside h3 {
+            color: #f8fafc;
+            margin-bottom: 10px;
+        }
+
+        /* [7] 푸터 */
+        footer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 60px;
+            background: rgba(2, 6, 23, 0.8);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: #64748b;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 전체 감싸는 메인 틀 -->
+    <div id="wrap">
+        
+        <!-- 1. 상단 헤더 -->
+        <header>
+            <div class="logo"><strong>MY LOGO</strong></div>
+            <ul class="nav-menu">
+                <li>HOME</li>
+                <li>ABOUT</li>
+                <li>SERVICE</li>
+            </ul>
+        </header>
+
+        <!-- 2. 메인 배너 -->
+        <section class="hero">
+            <h1>WEBSITE</h1>
+        </section>
+
+        <!-- 3. 본문 (콘텐츠 + 사이드바) -->
+        <div class="container">
+            <main class="card-grid">
+                <div class="card">
+                    <a href="https://www.liverpoolfc.com" target="_blank" class="card-img">
+                        <img src="../img/사이트 만들기/liverpool.png" alt="리버풀" width="100%" height="100%">
+                    </a>
+                </div>
+                <div class="card">
+                    <a href="https://www.manutd.com" target="_blank" class="card-img">
+                        <img src="../img/사이트 만들기/mangu.png" alt="맨체스터 유나이티드" width="100%" height="100%">
+                    </a>
+                </div>
+                <div class="card">
+                    <a href="https://www.mancity.com" target="_blank" class="card-img">
+                        <img src="../img/사이트 만들기/city.png" alt="맨체스터 시티" width="100%" height="100%">
+                    </a>
+                </div>
+                <div class="card">
+                    <a href="https://www.arsenal.com" target="_blank" class="card-img">
+                        <img src="../img/사이트 만들기/arsenal.png" alt="아스널" width="100%" height="100%">
+                    </a>
+                </div>
+                <div class="card">
+                    <a href="https://www.chelseafc.com" target="_blank" class="card-img">
+                        <img src="../img/사이트 만들기/chelsea.png" alt="첼시" width="100%" height="100%">
+                    </a>
+                </div>
+                <div class="card">
+                    <a href="https://www.tottenhamhotspur.com" target="_blank" class="card-img">
+                        <img src="../img/사이트 만들기/tots.png" alt="토트넘" width="100%" height="100%">
+                    </a>
+                </div>
+            </main>
+            <aside>
+                <h3>사이드바</h3>
+                <p>배너나 카테고리 영역</p>
+            </aside>
+        </div>
+
+        <!-- 4. 하단 푸터 -->
+        <footer>
+            <p>© 2026 My Website. All rights reserved.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
