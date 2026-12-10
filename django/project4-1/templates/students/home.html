@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}project4 홈{% endblock %}
+
+{% block content %}
+    <h1>학생 점수 입력 폼</h1>
+    <p>학생 점수 입력 폼</p>
+
+    <div class="box">
+        <h3>실습 목표</h3>
+        <ul>
+            <li>GET 방식: URL 쿼리 문자열로 데이터를 전달하는 방식</li>
+            <li>POST 방식: form 데이터를 서버로 전송하는 방식</li>
+            <li>요청 메서드별로 어떤 값이 들어오는지 확인</li>
+        </ul>
+    </div>
+
+    <div class="box">
+        <h3>테이블 예시</h3>
+        <pre style="white-space: pre-wrap; font-family: Consolas, monospace;">
+CREATE TABLE members (
+    student_number VARCHAR(20) NOT NULL UNIQUE,
+    name VARCHAR(50) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    grade TINYINT UNSIGNED,
+    gpa DECIMAL(3, 2) DEFAULT 0.00,
+    height DECIMAL(5, 2),
+    bio TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+        </pre>
+    </div>
+{% endblock %}

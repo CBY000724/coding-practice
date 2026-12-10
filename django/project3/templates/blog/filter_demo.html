@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}필터 데모{% endblock %}
+
+{% block content %}
+    <h1>필터 |</h1>
+    <table border="1" cellpadding="8">
+        <tr><th>필터</th><th>결과</th></tr>
+        <tr><td>lower</td><td>{{ name|lower }}</td></tr>
+        <tr><td>upper</td><td>{{ name|upper }}</td></tr>
+        <tr><td>title</td><td>{{ name|title }}</td></tr>
+        <tr><td>default</td><td>{{ empty_value|default:"값 없음" }}</td></tr>
+        <tr><td>default_if_none</td><td>{{ none_value|default_if_none:"None 대체" }}</td></tr>
+        <tr><td>truncatewords</td><td>{{ long_text|truncatewords:5 }}</td></tr>
+        <tr><td>truncatechars</td><td>{{ long_text|truncatechars:30 }}</td></tr>
+        <tr><td>floatformat</td><td>{{ price|floatformat:2 }}</td></tr>
+        <tr><td>length</td><td>{{ numbers|length }}</td></tr>
+        <tr><td>date</td><td>{{ date|date:"Y년 m월 d일 H:i" }}</td></tr>
+        <tr><td>linebreaksbr</td><td>{{ text|linebreaksbr }}</td></tr>
+        <tr><td>safe</td><td>{{ html_content|safe }}</td></tr>
+        <tr><td>escape</td><td>{{ html_content|escape }}</td></tr>
+        <tr><td>join</td><td>{{ numbers|join:", " }}</td></tr>
+        <tr><td>add</td><td>{{ numbers|length|add:1 }}</td></tr>
+    </table>
+
+    <h2>체이닝</h2>
+    <p>{{ long_text|truncatewords:5|upper }}</p>
+{% endblock %}

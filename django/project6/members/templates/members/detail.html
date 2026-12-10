@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>회원 상세보기</title>
+</head>
+<body>
+    <h1>회원 상세보기</h1>
+    <table border="1" cellpadding="6" cellspacing="0">
+        <tr><th>ID</th><td>{{ member.id }}</td></tr>
+        <tr><th>아이디</th><td>{{ member.username }}</td></tr>
+        <tr><th>이메일</th><td>{{ member.email }}</td></tr>
+        <tr><th>생년월일</th><td>{{ member.birth_date|default_if_none:"-" }}</td></tr>
+        <tr><th>나이</th><td>{{ member.age|default_if_none:"-" }}</td></tr>
+        <tr><th>포인트</th><td>{{ member.points }}</td></tr>
+        <tr><th>키(cm)</th><td>{{ member.height|default_if_none:"-" }}</td></tr>
+        <tr><th>자기소개</th><td>{{ member.bio|default_if_none:"-" }}</td></tr>
+        <tr><th>가입일시</th><td>{{ member.created_at|default_if_none:"-" }}</td></tr>
+        <tr><th>수정일시</th><td>{{ member.updated_at|default_if_none:"-" }}</td></tr>
+    </table>
+
+    <p>
+        <a href="{% url 'members:edit_form' member.id %}">수정</a>
+        <a href="{% url 'members:list' %}">목록으로</a>
+    </p>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}CSRF 데모{% endblock %}
+
+{% block content %}
+    <h1>{% csrf_token %} 태그</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label for="name">이름:</label>
+        <input type="text" id="name" name="name">
+        <button type="submit">제출</button>
+    </form>
+    <p>폼을 제출하면 POST 요청으로 처리됩니다.</p>
+{% endblock %}

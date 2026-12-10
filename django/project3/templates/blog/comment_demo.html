@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}주석 데모{% endblock %}
+
+{% block content %}
+    <h1>주석</h1>
+    {# 이것은 한 줄 주석입니다. 화면에 출력되지 않습니다. #}
+    {% comment %}
+        여러 줄 주석입니다.
+        여기에 있는 내용은 렌더링되지 않습니다.
+    {% endcomment %}
+    <p>주석은 개발자만 볼 수 있습니다.</p>
+{% endblock %}

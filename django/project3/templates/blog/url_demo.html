@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}URL 태그 데모{% endblock %}
+
+{% block content %}
+    <h1> url  태그</h1>
+    <p>다른 페이지로 이동하는 링크를 name으로 생성합니다.</p>
+    <ul>
+        <li><a href="{% url 'index' %}">홈으로</a></li>
+        <li><a href="{% url 'filter_demo' %}">필터 데모</a></li>
+        <li><a href="{% url 'for_demo' %}">반복문 데모</a></li>
+    </ul>
+{% endblock %}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Django 템플릿 실습{% endblock %}</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        nav { background: #f0f0f0; padding: 10px; margin-bottom: 20px; }
+        nav a { margin-right: 15px; }
+    </style>
+</head>
+<body>
+    
+    <nav>
+        
+        <a href="{% url 'index' %}">변수</a>
+        <a href="{% url 'filter_demo' %}">필터</a>
+        <a href="{% url 'if_demo' %}">조건문</a>
+        <a href="{% url 'for_demo' %}">반복문</a>
+        <a href="{% url 'url_demo' %}">URL</a>
+        <a href="{% url 'static_demo' %}">Static</a>
+        <a href="{% url 'include_demo' %}">Include</a>
+        <a href="{% url 'with_demo' %}">With</a>
+        <a href="{% url 'csrf_demo' %}">CSRF</a>
+        <a href="{% url 'inheritance_demo' %}">상속</a>
+        <a href="{% url 'comment_demo' %}">주석</a>
+  
+    </nav>
+
+    {% block content %}
+    {% endblock %}
+
+    <footer style="margin-top: 30px; border-top: 1px solid #ccc; padding-top: 10px;">
+        <p>&copy; 2026 Django 템플릿 실습</p>
+    </footer>
+</body>
+</html>

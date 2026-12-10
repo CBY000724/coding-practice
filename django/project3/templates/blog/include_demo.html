@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+
+{% block title %}Include 태그 데모{% endblock %}
+
+{% block content %}
+    <h1> include  태그</h1>
+    {% include 'partials/greeting.html' with name='홍길동' %}
+    {% include 'partials/card.html' %}
+{% endblock %}

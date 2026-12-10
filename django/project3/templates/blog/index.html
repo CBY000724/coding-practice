@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}변수 출력 데모{% endblock %}
+
+{% block content %}
+    <h1>변수 출력 </h1>
+    <ul>
+        <li>문자열: {{ title }}</li>
+        <li>사용자 이름: {{ username }}</li>
+        <li>객체 속성: {{ user.name }}</li>
+        <li>리스트 인덱스: {{ items.0 }}, {{ items.2 }}</li>
+        <li>딕셔너리 키: {{ info.key }}, {{ info.count }}</li>
+        <li>메서드 호출(인자 없음): {{ user.name|upper }}</li>
+        <li>날짜: {{ today }}</li>
+    </ul>
+{% endblock %}

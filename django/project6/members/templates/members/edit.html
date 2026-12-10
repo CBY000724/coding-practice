@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>회원 수정</title>
+</head>
+<body>
+    <h1>회원 수정</h1>
+    <form action="{% url 'members:update' member.id %}" method="post">
+        {% csrf_token %}
+        <p>
+            <label>아이디</label>
+            <input type="text" name="username" value="{{ member.username }}" required>
+        </p>
+        <p>
+            <label>이메일</label>
+            <input type="email" name="email" value="{{ member.email }}" required>
+        </p>
+        <p>
+            <label>생년월일</label>
+            <input type="datetime-local" name="birth_date" step="1" value="{{ member.birth_date|date:'Y-m-d\TH:i:s' }}">
+        </p>
+        <p>
+            <label>나이</label>
+            <input type="number" name="age" min="0" max="255" value="{{ member.age|default_if_none:'' }}">
+        </p>
+        <p>
+            <label>포인트</label>
+            <input type="number" name="points" value="{{ member.points }}">
+        </p>
+        <p>
+            <label>키(cm)</label>
+            <input type="number" name="height" step="0.01" value="{{ member.height|default_if_none:'' }}">
+        </p>
+        <p>
+            <label>자기소개</label><br>
+            <textarea name="bio" rows="4" cols="40">{{ member.bio|default_if_none:'' }}</textarea>
+        </p>
+        <button type="submit">수정 완료</button>
+    </form>
+    <p><a href="{% url 'members:list' %}">목록으로</a></p>
+</body>
+</html>

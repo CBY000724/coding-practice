@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}GET 수신 페이지{% endblock %}
+
+{% block content %}
+    <h2>{{ title }}</h2>
+
+    <div class="info">
+        <strong>수신된 GET 데이터:</strong>
+        <ul>
+            <li>username: {{ username }}</li>
+            <li>email: {{ email }}</li>
+            <li>birth_date: {{ birth_date }}</li>
+            <li>age: {{ age }}</li>
+            <li>points: {{ points }}</li>
+            <li>height: {{ height }}</li>
+            <li>bio: {{ bio }}</li>
+        </ul>
+    </div>
+
+    <div class="box">
+        <p>{{ message }}</p>
+    </div>
+{% endblock %}

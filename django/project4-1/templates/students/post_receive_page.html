@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}POST 수신 페이지{% endblock %}
+
+{% block content %}
+    <h2>{{ title }}</h2>
+
+    {% if submitted %}
+        <div class="info">
+            <strong>수신된 POST 데이터:</strong>
+            <ul>
+                <li>studentname: {{ studentname }}</li>
+                <li>email: {{ email }}</li>
+                <li>grade: {{ grade }}</li>
+                <li>gpa: {{ gpa }}</li>
+                <li>height: {{ height }}</li>
+                <li>bio: {{ bio }}</li>
+            </ul>
+        </div>
+    {% else %}
+        <div class="box">
+            <p>{{ message }}</p>
+        </div>
+    {% endif %}
+{% endblock %}

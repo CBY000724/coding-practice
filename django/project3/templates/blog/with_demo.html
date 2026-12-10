@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block title %}With 태그 데모{% endblock %}
+
+{% block content %}
+    <h1> with  태그</h1>
+    {% with total_comments=post.comments|length %}
+        <p>댓글 수: {{ total_comments }}</p>
+        <p>댓글의 2배: {{ total_comments|add:total_comments }}</p>
+    {% endwith %}
+{% endblock %}

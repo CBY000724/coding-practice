@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}GET 전송 페이지{% endblock %}
+
+{% block content %}
+    <h2>{{ title }}</h2>
+
+    <div class="box">
+        <h3>GET 데이터 전송 폼</h3>
+        <form method="get" action="/get-receive-page/">
+            <input type="text" name="studentname" placeholder="studentname" value="{{ studentname }}">
+            <input type="email" name="email" placeholder="email" value="{{ email }}">
+            <input type="number" name="grade" placeholder="grade" min = "1" max = "3" value="{{ grade }}">
+            <input type="number" step="0.01" name="gpa" placeholder="gpa" value="{{ gpa }}">
+            <input type="number" step="0.01" name="height" placeholder="height" value="{{ height }}">
+            <textarea name="bio" rows="4" placeholder="bio">{{ bio }}</textarea>
+            <button type="submit">GET 전송</button>
+        </form>
+    </div>
+{% endblock %}

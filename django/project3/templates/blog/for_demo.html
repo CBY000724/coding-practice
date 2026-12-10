@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}반복문 데모{% endblock %}
+
+{% block content %}
+    <h1>반복문  for </h1>
+
+    <ul>
+    {% for post in posts %}
+        <li>
+            {{ forloop.counter }}. {{ post.title }} - {{ post.author }} (조회수 {{ post.views }})
+            {% if forloop.first %} (첫 번째) {% endif %}
+            {% if forloop.last %} (마지막) {% endif %}
+        </li>
+    {% empty %}
+        <li>게시글이 없습니다.</li>
+    {% endfor %}
+    </ul>
+
+    <h2>역순 카운터</h2>
+    <ul>
+    {% for post in posts %}
+        <li>{{ forloop.revcounter }}: {{ post.title }}</li>
+    {% endfor %}
+    </ul>
+{% endblock %}

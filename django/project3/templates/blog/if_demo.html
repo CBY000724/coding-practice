@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}조건문 데모{% endblock %}
+
+{% block content %}
+    <h1>조건문 if </h1>
+
+    {% if user.is_authenticated %}
+        <p>안녕하세요, {{ user.name }}님!</p>
+    {% else %}
+        <p>로그인이 필요합니다.</p>
+    {% endif %}
+
+    {% if age >= 19 %}
+        <p>성인입니다.</p>
+    {% elif age >= 13 %}
+        <p>청소년입니다.</p>
+    {% else %}
+        <p>어린이입니다.</p>
+    {% endif %}
+
+    {% if user.is_staff and user.is_authenticated %}
+        <p>관리자 메뉴가 표시됩니다.</p>
+    {% endif %}
+
+    {% if score == 85 %}
+        <p>점수가 85점입니다.</p>
+    {% endif %}
+
+    {% if score > 90 %}
+        <p>우수합니다.</p>
+    {% else %}
+        <p>더 노력하세요.</p>
+    {% endif %}
+{% endblock %}

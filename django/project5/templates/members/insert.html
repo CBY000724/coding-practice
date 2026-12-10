@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1> 회원 정보 입력 폼</h1>
+<form method="post" action="{% url 'member:insert' %}">
+    {% csrf_token %}
+    <input type="text" name="username" placeholder ="사용자명 (아이디)" value="{{ username|default:'honggildong'}}" required><br>
+    <input type="email" name="email" placeholder ="이메일 (example@domain.com)" value="{{ email|default:'hong@example.com'}}" required><br>
+    <input type="datetime-local" name="birth_date" step="1"  value="{{ birth_date|default:'2000-01-01T00:00:00'}}"><br>
+    <input type="number" name="age" placeholder = "나이" min="0" max="255" value="{{ age|default:'25'}}"><br>
+    <input type="number" name="points" placeholder ="포인트" value="{{ points|default:'100'}}"><br>
+    <input type="number" name="height" step = "0.01" placeholder ="키 (cm)" value="{{ height|default:'178.50'}}"><br>
+    <textarea name="bio" rows="4" placeholder="자기소개">{{ bio|default:'안녕하세요.반갑습니다!' }}</textarea><br>
+    <button type="submit">등록하기</button>
+</form>
+{% endblock %}

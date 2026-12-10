@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Hello Django</title>
+</head>
+<body>
+    <h1>Hello, {{ user_name }}!</h1>
+    <p>중복을 피하기 위해 새롭게 추가한 hello_page 템플릿 화면입니다.</p>
+    <a href="{% url 'hello_name' name='chulsoo' %}">철수에게 인사하기</a>
+</body>
+</html>

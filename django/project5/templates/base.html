@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <nav>
+        <a href="/">홈</a>
+        <a href="{% url 'member:insert_form' %}">insert</a>
+        <a href="/">select</a>
+        <a href="/">delete</a>
+        <a href="/">update</a>
+    </nav>
+    {% block content %}
+    {% endblock %}
+
+
+</body>
+</html>
