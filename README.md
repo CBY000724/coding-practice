@@ -19,7 +19,7 @@ Java와 웹 개발 실습을 기술별 브랜치에 정리했습니다. 아래 �
 서비스별 사용자 이름, 이메일, 메모를 등록하고 목록과 상세 화면에서 확인할 수 있는 웹 애플리케이션입니다. Django 뷰에서 MySQL에 SQL을 실행해 등록·조회·수정·삭제(CRUD)를 구현했습니다. 저장소에 테이블 정의 SQL, 예시 데이터, 시연 영상이 있습니다.
 
 - **기술** · Python, Django, MySQL, HTML, CSS
-- [프로젝트 코드 보기](https://github.com/CBY000724/account-management-project) (비공개 저장소)
+- [프로젝트 코드 보기](https://github.com/CBY000724/account-management-project)
 
 ### 2. 물품 공유·대여 플랫폼 (동네 빌림)
 
