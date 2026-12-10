@@ -1,0 +1,77 @@
+{
+  "students": [
+    {
+      "name": "홍길동",
+      "username": "hong123",
+      "age": "20",
+      "height": "170",
+      "joinDate": "2026-03-18T08:08:42",
+      "id": "v8lBWLP",
+      "isChecked": false
+    },
+    {
+      "name": "홍길동",
+      "username": "hong123",
+      "age": "20",
+      "height": "170",
+      "joinDate": "2026-03-18T08:24:58",
+      "id": "TL9tS84",
+      "isChecked": false
+    },
+    {
+      "name": "홍길동",
+      "username": "hong123",
+      "age": "20",
+      "height": "170",
+      "joinDate": "2026-03-19T11:12:51",
+      "isChecked": false,
+      "id": "C2Pp6KN"
+    },
+    {
+      "name": "홍길동",
+      "username": "hong123",
+      "age": "20",
+      "height": "170",
+      "joinDate": "2026-03-19T11:13:43",
+      "isChecked": false,
+      "id": "UBrF8T5"
+    },
+    {
+      "name": "홍길동1",
+      "username": "hong123",
+      "age": "20",
+      "height": "170",
+      "joinDate": "2026-03-19T11:13:48",
+      "isChecked": false,
+      "id": "NUticqg"
+    },
+    {
+      "name": "홍길동",
+      "username": "hong123",
+      "age": "20",
+      "height": "170",
+      "joinDate": "2026-03-19T11:38:16",
+      "isChecked": false,
+      "id": "fpRhR7Q"
+    },
+    {
+      "name": "홍길동",
+      "username": "hong123",
+      "age": "20",
+      "height": "170",
+      "joinDate": "2026-03-19T11:38:20",
+      "isChecked": false,
+      "id": "M5H-R0H"
+    },
+    {
+      "id": "55",
+      "name": "1홍길동",
+      "username": "hong123",
+      "age": "20",
+      "height": "170",
+      "joinDate": "2026-03-18T08:08:39",
+      "isChecked": false
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
