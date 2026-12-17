@@ -1,38 +1,30 @@
-# 개발 실습 모음
+# Docker · AWS EC2 배포 실습
 
-Java와 Spring Boot를 중심으로 웹 개발을 학습하며 작성한 코드입니다.  
-기술별 브랜치에 실습을 정리했고, 프로젝트에서 적용한 경험은 별도 저장소에서 확인할 수 있습니다.
+교육과정에서 진행한 Docker 실습과 동네 빌림의 EC2 수동 배포 과정을 정리했습니다.  
+완성된 프로젝트를 서버에 올리고, 실행 상태와 외부 접속을 확인하는 과정까지 실습했습니다.
 
-[개발자 소개와 담당 업무](https://github.com/CBY000724) · [기술별 실습](#기술별-실습) · [프로젝트](#프로젝트)
+| 실습 | 내용 | 자료 |
+| --- | --- | --- |
+| Docker 기본 명령 | 이미지·컨테이너 조회, 백그라운드 실행, 포트 연결, 로그 확인 | [기본 명령 정리](docs/docker-basics.md) |
+| EC2 수동 배포 | SSH 접속, 소스 다운로드, 이미지 빌드, 컨테이너 실행 | [배포 과정과 확인 결과](docs/ec2-deployment.md) |
+| 오류 확인 | 컨테이너 이름 오타, Docker 권한, Oracle 메모리 부족 확인 | [문제와 해결 과정](docs/troubleshooting.md) |
+| Dockerfile 읽기 | 빌드 단계와 실행 단계, Java 25, 실행 포트 설정 | [배포 당시 Dockerfile](examples/share-platform/Dockerfile) |
 
-## 기술별 실습
+## 직접 진행한 과정
 
-아래 항목은 교육과정에서 다룬 실습입니다. 각 링크에서 실제 코드를 확인할 수 있습니다.
+1. SSH로 EC2 Ubuntu 서버에 접속했습니다.
+2. 메모리·디스크·기존 컨테이너 상태를 확인했습니다.
+3. GitHub의 develop 브랜치에서 프로젝트 소스를 받았습니다.
+4. Dockerfile로 실행 이미지를 빌드했습니다.
+5. EC2의 8082번 포트를 컨테이너의 10000번 포트에 연결했습니다.
+6. Spring Boot 시작 로그와 HTTP 200 응답을 확인했습니다.
+7. 웹 접속용 포트와 SSH 관리용 포트의 접근 범위를 구분했습니다.
 
-| 분야 | 실습 내용 |
-| --- | --- |
-| [Java](https://github.com/CBY000724/coding-practice/tree/java) | [Java 기초와 과제](https://github.com/CBY000724/coding-practice/tree/java/java-basics-tasks/Java), [배열·제어문](https://github.com/CBY000724/coding-practice/tree/java/java-arrays-control/work), [예외·상속·인터페이스·컬렉션](https://github.com/CBY000724/coding-practice/tree/java/java-workbook) |
-| [Spring](https://github.com/CBY000724/coding-practice/tree/spring/spring-projects) | [고객·주문 JPA CRUD](https://github.com/CBY000724/coding-practice/tree/spring/spring-projects/customer-orders-jpa), [REST 댓글 게시판](https://github.com/CBY000724/coding-practice/tree/spring/spring-projects/rest-comment-board), [QueryDSL](https://github.com/CBY000724/coding-practice/tree/spring/spring-projects/querydsl01), [Thymeleaf](https://github.com/CBY000724/coding-practice/tree/spring/spring-projects/start01) |
-| [MySQL](https://github.com/CBY000724/coding-practice/tree/mysql/mysql) | HR 스키마, 조회 조건, 집계, 조인, 데이터 변경 |
-| [Python · Django](https://github.com/CBY000724/coding-practice/tree/python-django) | [Python 기초 실습](https://github.com/CBY000724/coding-practice/tree/python-django/python), [Django 프로젝트](https://github.com/CBY000724/coding-practice/tree/python-django/django) |
-| [Node.js](https://github.com/CBY000724/coding-practice/tree/nodejs/node) | Express 라우팅, CRUD, EJS, 로그인, [JWT 인증](https://github.com/CBY000724/coding-practice/tree/nodejs/node/20261118/start07jwt) |
-| [React](https://github.com/CBY000724/coding-practice/tree/react/react) | JSX, 상태와 이벤트, [라우팅](https://github.com/CBY000724/coding-practice/tree/react/react/20261125/10router), REST, TanStack Query, [Zustand](https://github.com/CBY000724/coding-practice/tree/react/react/20261126/14zustand) |
-| [웹 기초](https://github.com/CBY000724/coding-practice/tree/web-basics) | [HTML](https://github.com/CBY000724/coding-practice/tree/web-basics/html), [CSS](https://github.com/CBY000724/coding-practice/tree/web-basics/css), [JavaScript](https://github.com/CBY000724/coding-practice/tree/web-basics/javascript) |
+**실습 환경** · AWS EC2, Ubuntu, Docker, Java 25, Spring Boot, Gradle, H2  
+**실습 방식** · SSH 명령으로 직접 수행한 수동 배포
 
-## 프로젝트
+CI/CD 자동 배포, HTTPS, 외부 DB 연결은 이 실습 범위에 포함하지 않았습니다. 현재 시연 설정의 H2 메모리 데이터는 앱이 다시 시작되면 초기화됩니다.
 
-실습과 별도로 진행한 프로젝트입니다. 대표 프로젝트인 동네 빌림을 먼저 배치했습니다.
+> 이 브랜치는 실습 기록입니다. 실행용 프로젝트 전체는 포함하지 않았으며, 예제 Dockerfile은 원본 프로젝트 폴더에서 사용합니다.
 
-| 프로젝트 | 서비스 내용 | 사용 기술 | 확인 자료 |
-| --- | --- | --- | --- |
-| **동네 빌림** | 물품 등록·검색, 대여 신청·관리, 후기·찜·결제 | Java, Spring Boot, Spring Security, JPA, Thymeleaf, H2 | [프로젝트 코드](https://github.com/CBY000724/share-platform/tree/develop/project) |
-| **동네소식** | 행사 검색·분류, 행사 등록·관리, 좋아요·댓글 | Node.js, Express, SQLite, EJS | [코드·실행 방법](https://github.com/CBY000724/town_event_project3) |
-| **계정 정보 관리** | 서비스별 사용자 이름·이메일·메모 등록·조회·수정·삭제 | Python, Django, MySQL, HTML, CSS | [코드·SQL·실행 영상](https://github.com/CBY000724/account-management-project) |
-
-### 프로젝트에서 맡은 일
-
-- **동네 빌림** · 팀장, 회원가입·로그인·마이페이지·관리자 회원 관리, GitHub 병합, Render 및 AWS EC2·Docker 배포
-- **동네소식** · 팀장, 회원가입·로그인·로그아웃, bcrypt 비밀번호 해시와 JWT 인증, GitHub 관리, Render 배포
-- **계정 정보 관리** · Django 화면과 MySQL을 연결하는 계정 정보 CRUD 구현
-
-구체적인 구현 내용과 문제 해결 경험은 [프로필 README](https://github.com/CBY000724#대표-프로젝트)에 정리했습니다.
+[동네 빌림 원본 프로젝트](https://github.com/CBY000724/share-platform/tree/develop/project) · [전체 개발 실습 모음](https://github.com/CBY000724/coding-practice)
