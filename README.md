@@ -19,6 +19,8 @@ Java와 Spring Boot를 중심으로 웹 개발을 학습하며 작성한 코드�
 | [React](https://github.com/CBY000724/coding-practice/tree/react/react) | JSX, 상태와 이벤트, [라우팅](https://github.com/CBY000724/coding-practice/tree/react/react/20261125/10router), REST, TanStack Query, [Zustand](https://github.com/CBY000724/coding-practice/tree/react/react/20261126/14zustand) |
 | [웹 기초](https://github.com/CBY000724/coding-practice/tree/web-basics) | [HTML](https://github.com/CBY000724/coding-practice/tree/web-basics/html), [CSS](https://github.com/CBY000724/coding-practice/tree/web-basics/css), [JavaScript](https://github.com/CBY000724/coding-practice/tree/web-basics/javascript) |
 
+| [Docker · AWS EC2](https://github.com/CBY000724/coding-practice/tree/docker-aws) | [Docker 기본 명령](https://github.com/CBY000724/coding-practice/blob/docker-aws/docs/docker-basics.md), [EC2 수동 배포](https://github.com/CBY000724/coding-practice/blob/docker-aws/docs/ec2-deployment.md), [오류 해결 기록](https://github.com/CBY000724/coding-practice/blob/docker-aws/docs/troubleshooting.md), [Dockerfile](https://github.com/CBY000724/coding-practice/blob/docker-aws/examples/share-platform/Dockerfile) |
+
 ## 프로젝트
 
 실습과 별도로 진행한 프로젝트입니다. 대표 프로젝트인 동네 빌림을 먼저 배치했습니다.
