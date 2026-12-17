@@ -1,6 +1,13 @@
 # 개발 실습 모음
 
-Java와 웹 개발 실습을 기술별 브랜치에 정리했습니다. 아래 링크에서 각 브랜치의 실습 폴더를 바로 열 수 있습니다.
+Java와 Spring Boot를 중심으로 웹 개발을 학습하며 작성한 코드입니다.  
+기술별 브랜치에 실습을 정리했고, 프로젝트에서 적용한 경험은 별도 저장소에서 확인할 수 있습니다.
+
+[개발자 소개와 담당 업무](https://github.com/CBY000724) · [기술별 실습](#기술별-실습) · [프로젝트](#프로젝트)
+
+## 기술별 실습
+
+아래 항목은 교육과정에서 다룬 실습입니다. 각 링크에서 실제 코드를 확인할 수 있습니다.
 
 | 분야 | 실습 내용 |
 | --- | --- |
@@ -14,23 +21,18 @@ Java와 웹 개발 실습을 기술별 브랜치에 정리했습니다. 아래 �
 
 ## 프로젝트
 
-### 1. 계정 정보 관리
+실습과 별도로 진행한 프로젝트입니다. 대표 프로젝트인 동네 빌림을 먼저 배치했습니다.
 
-서비스별 사용자 이름, 이메일, 메모를 등록하고 목록과 상세 화면에서 확인할 수 있는 웹 애플리케이션입니다. Django 뷰에서 MySQL에 SQL을 실행해 등록·조회·수정·삭제(CRUD)를 구현했습니다. 저장소에 테이블 정의 SQL, 예시 데이터, 시연 영상이 있습니다.
+| 프로젝트 | 서비스 내용 | 사용 기술 | 확인 자료 |
+| --- | --- | --- | --- |
+| **동네 빌림** | 물품 등록·검색, 대여 신청·관리, 후기·찜·결제 | Java, Spring Boot, Spring Security, JPA, Thymeleaf, H2 | [프로젝트 코드](https://github.com/CBY000724/share-platform/tree/develop/project) |
+| **동네소식** | 행사 검색·분류, 행사 등록·관리, 좋아요·댓글 | Node.js, Express, SQLite, EJS | [코드·실행 방법](https://github.com/CBY000724/town_event_project3) |
+| **계정 정보 관리** | 서비스별 사용자 이름·이메일·메모 등록·조회·수정·삭제 | Python, Django, MySQL, HTML, CSS | [코드·SQL·실행 영상](https://github.com/CBY000724/account-management-project) |
 
-- **기술** · Python, Django, MySQL, HTML, CSS
-- [프로젝트 코드 보기](https://github.com/CBY000724/account-management-project)
+### 프로젝트에서 맡은 일
 
-### 2. 물품 공유·대여 플랫폼 (동네 빌림)
+- **동네 빌림** · 팀장, 회원가입·로그인·마이페이지·관리자 회원 관리, GitHub 병합, Render 및 AWS EC2·Docker 배포
+- **동네소식** · 팀장, 회원가입·로그인·로그아웃, bcrypt 비밀번호 해시와 JWT 인증, GitHub 관리, Render 배포
+- **계정 정보 관리** · Django 화면과 MySQL을 연결하는 계정 정보 CRUD 구현
 
-사용자가 물품을 등록하고 대여를 신청하며, 이용 후 후기를 남길 수 있는 웹 서비스입니다.
-
-- **기술** · Java, Spring Boot, Spring Data JPA, Spring Security, Thymeleaf, H2
-- [프로젝트 코드 보기](https://github.com/CBY000724/share-platform/tree/develop/project)
-
-### 3. 동네 행사 SNS (동네행사)
-
-동네 행사, 캠퍼스 축제, 팝업 소식을 검색하고 직접 홍보할 수 있는 웹 서비스입니다. 회원은 행사를 등록·관리하고 좋아요와 댓글을 남길 수 있습니다.
-
-- **기술** · Node.js, Express, SQLite, EJS
-- [프로젝트 코드와 실행 방법 보기](https://github.com/CBY000724/town_event_project3)
+구체적인 구현 내용과 문제 해결 경험은 [프로필 README](https://github.com/CBY000724#대표-프로젝트)에 정리했습니다.
