@@ -18,7 +18,6 @@ Java와 Spring Boot를 중심으로 웹 개발을 학습하며 작성한 코드�
 | [Node.js](https://github.com/CBY000724/coding-practice/tree/nodejs/node) | Express 라우팅, CRUD, EJS, 로그인, [JWT 인증](https://github.com/CBY000724/coding-practice/tree/nodejs/node/20261118/start07jwt) |
 | [React](https://github.com/CBY000724/coding-practice/tree/react/react) | JSX, 상태와 이벤트, [라우팅](https://github.com/CBY000724/coding-practice/tree/react/react/20261125/10router), REST, TanStack Query, [Zustand](https://github.com/CBY000724/coding-practice/tree/react/react/20261126/14zustand) |
 | [웹 기초](https://github.com/CBY000724/coding-practice/tree/web-basics) | [HTML](https://github.com/CBY000724/coding-practice/tree/web-basics/html), [CSS](https://github.com/CBY000724/coding-practice/tree/web-basics/css), [JavaScript](https://github.com/CBY000724/coding-practice/tree/web-basics/javascript) |
-
 | [Docker · AWS EC2](https://github.com/CBY000724/coding-practice/tree/docker-aws) | [Docker 기본 명령](https://github.com/CBY000724/coding-practice/blob/docker-aws/docs/docker-basics.md), [EC2 수동 배포](https://github.com/CBY000724/coding-practice/blob/docker-aws/docs/ec2-deployment.md), [오류 해결 기록](https://github.com/CBY000724/coding-practice/blob/docker-aws/docs/troubleshooting.md), [Dockerfile](https://github.com/CBY000724/coding-practice/blob/docker-aws/examples/share-platform/Dockerfile) |
 
 ## 프로젝트
@@ -33,7 +32,7 @@ Java와 Spring Boot를 중심으로 웹 개발을 학습하며 작성한 코드�
 
 ### 프로젝트에서 맡은 일
 
-- **동네 빌림** · 팀장, 회원가입·로그인·마이페이지·관리자 회원 관리, GitHub 병합, Render 및 AWS EC2·Docker 배포
+- **동네 빌림** · 팀장, 회원가입·로그인·마이페이지·관리자 회원 관리, GitHub 병합, Render 배포, AWS EC2에서 Docker 수동 배포
 - **동네소식** · 팀장, 회원가입·로그인·로그아웃, bcrypt 비밀번호 해시와 JWT 인증, GitHub 관리, Render 배포
 - **계정 정보 관리** · Django 화면과 MySQL을 연결하는 계정 정보 CRUD 구현
 
