@@ -25,6 +25,5 @@
 
 CI/CD 자동 배포, HTTPS, 외부 DB 연결은 이 실습 범위에 포함하지 않았습니다. 현재 시연 설정의 H2 메모리 데이터는 앱이 다시 시작되면 초기화됩니다.
 
-> 이 브랜치는 실습 기록입니다. 실행용 프로젝트 전체는 포함하지 않았으며, 예제 Dockerfile은 원본 프로젝트 폴더에서 사용합니다.
 
 [동네 빌림 원본 프로젝트](https://github.com/CBY000724/share-platform/tree/develop/project) · [전체 개발 실습 모음](https://github.com/CBY000724/coding-practice)
